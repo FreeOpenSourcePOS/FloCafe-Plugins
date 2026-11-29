@@ -186,6 +186,8 @@ artifact preparation before signing and stages exactly three assets in a draft
 release for review. A draft or tag alone does not publish a pack. Cumulative
 catalog generation preserves unrelated community entries, and an official
 release removes community entries only for the same country.
+The catalog is rebuilt from every published release, taking each release's own
+entry, both when a draft is signed and again after any release is published.
 
 Each new official wrapper contains an advanced and simple thermal invoice
 template with profiles for 32, 36, 40, 42, 44, and 48 printable columns. New

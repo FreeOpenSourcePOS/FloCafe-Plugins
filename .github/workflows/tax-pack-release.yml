@@ -25,35 +25,21 @@ jobs:
           node-version: '22'
 
       - name: Test release artifact preparation
-        run: node --test tests/prepare-release.test.cjs
+        run: node --test tests/*.test.cjs
 
-      - name: Download the newest published catalog
-        id: previous-catalog
+      - name: Build the catalog from all published releases
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/tax-pack-previous"
-          LATEST_TAG="$(gh api --paginate "repos/FreeOpenSourcePOS/FloCafe-Plugins/releases?per_page=100" \
-            --jq '.[] | select(.draft == false) | select(.tag_name | test("^tax-pack-[a-z0-9][a-z0-9-]*-v[0-9]+\\.[0-9]+\\.[0-9]+$")) | .tag_name' \
-            | sed -n '1p')"
-          if [ -n "$LATEST_TAG" ]; then
-            gh release download "$LATEST_TAG" \
-              --repo FreeOpenSourcePOS/FloCafe-Plugins \
-              --pattern catalog.json \
-              --dir "$RUNNER_TEMP/tax-pack-previous"
-            echo "path=$RUNNER_TEMP/tax-pack-previous/catalog.json" >> "$GITHUB_OUTPUT"
-          fi
+        run: scripts/tax-packs/fetch-published-catalog.sh "$GITHUB_REPOSITORY" "$RUNNER_TEMP/tax-pack-previous"
 
       - name: Sign pack and build cumulative catalog
         env:
           TAX_PACK_SIGNING_KEY: ${{ secrets.TAX_PACK_SIGNING_KEY }}
-          PREVIOUS_CATALOG: ${{ steps.previous-catalog.outputs.path }}
         run: |
-          ARGS=(--tag "$GITHUB_REF_NAME" --output "$RUNNER_TEMP/tax-pack-release")
-          if [ -n "$PREVIOUS_CATALOG" ]; then
-            ARGS+=(--catalog "$PREVIOUS_CATALOG")
-          fi
-          node scripts/tax-packs/prepare-release.cjs "${ARGS[@]}"
+          node scripts/tax-packs/prepare-release.cjs \
+            --tag "$GITHUB_REF_NAME" \
+            --output "$RUNNER_TEMP/tax-pack-release" \
+            --catalog "$RUNNER_TEMP/tax-pack-previous/catalog.json"
 
       - name: Retain signed release assets
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -4,13 +4,15 @@ Signed tax-pack and capability-plugin release artifacts for FloCafe.
 
 ## Supported countries
 
-Each country has one published release: its latest official tax pack. Click a
-country to open its release page.
+The table lists the latest published official pack for each country in the
+[active release catalog](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/latest/download/catalog.json).
+Availability depends on the FloCafe version and the scope of each pack.
 
 | Country | Version |
 | --- | --- |
 | [Algeria](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-dz-v1.0.0) | 1.0.0 |
 | [Argentina](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ar-v1.0.0) | 1.0.0 |
+| [Brazil](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-br-v1.0.0) | 1.0.0 |
 | [Cameroon](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-cm-v1.0.0) | 1.0.0 |
 | [Egypt](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-eg-v1.0.0) | 1.0.0 |
 | [France](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-fr-v1.0.0) | 1.0.0 |
@@ -25,6 +27,7 @@ country to open its release page.
 | [Pakistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-pk-v1.0.0) | 1.0.0 |
 | [Philippines](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ph-v1.0.0) | 1.0.0 |
 | [Saudi Arabia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sa-v1.0.0) | 1.0.0 |
+| [Singapore](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sg-v1.0.0) | 1.0.0 |
 | [South Africa](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-za-v1.0.1) | 1.0.1 |
 | [Thailand](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-thailand-v1.0.0) | 1.0.0 |
 | [Turkey](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-tr-v1.0.0) | 1.0.0 |
@@ -32,6 +35,10 @@ country to open its release page.
 | [United Kingdom](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gb-v1.0.0) | 1.0.0 |
 | [United States](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-us-v1.0.0) | 1.0.0 |
 | [Uzbekistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-uz-v1.0.0) | 1.0.0 |
+
+Brazil requires FloCafe 3.14.12 or newer and includes Brazilian Portuguese
+receipts and [opt-in 2026 IBS/CBS calculations](docs/brazil-restaurant-tax.md).
+The United States pack uses merchant-configured state and local rates.
 
 The India wrapper includes two print templates:
 
@@ -52,25 +59,12 @@ FloCafe builds older than `3.2.0` that only parse plain `CountryPack` JSON are
 expected to fail when installing wrapped artifacts. New wrapped plugins must
 therefore declare `minFloVersion: 3.2.0` or newer.
 
-Thailand is not in the active catalog while the India wrapper-template path is
-being tested.
+## Unpublished country packs
 
-## 2026 country expansion
-
-Ten additional wrapped release candidates target wrapper-capable FloCafe
-`3.2.0` and newer, but are not yet published:
-
-- Australia, Germany, Italy, and Vietnam
-- Denmark, Hong Kong, the Netherlands, New Zealand, Singapore, and Switzerland
-- Vietnam tracks FloAdmin ticket `RL5-NW5N`
-
-Brazil (`2X9-KQZ6`), Canada, China, and Russia are researched but intentionally
-deferred because a country-wide offline profile cannot safely select their
-current jurisdiction-, taxpayer-status-, exemption-, or transition-dependent
-restaurant taxes.
-
-The tax decisions, official sources, cross-country comparison, and limitations
-are recorded in [`docs/country-tax-research-2026-09-23.md`](docs/country-tax-research-2026-09-23.md).
+Australia, Germany, Italy, and Vietnam have wrapper sources in the repository
+and are awaiting signed public releases. The September research also covers
+Canada, China, Russia, and other expansion markets. See the
+[country tax research](docs/country-tax-research-2026-09-23.md).
 
 `tax-packs/official-india/v1.0.5/plugin.json` is the India wrapper source for
 the fuller GST receipt anatomy. It keeps the printer-column template contract
@@ -183,19 +177,12 @@ assets:
 - `catalog.json`
 
 Published releases are listed under [Supported countries](#supported-countries).
-Community pack sources are separate from that list until their signed release
-is published. The Singapore community source is an unpublished candidate; no
-catalog entry or public release is available yet. The release workflow tests
+Community pack sources appear in the catalog when their signed releases are
+published. The release workflow tests
 artifact preparation before signing and stages exactly three assets in a draft
 release for review. A draft or tag alone does not publish a pack. Cumulative
 catalog generation preserves unrelated community entries, and an official
 release removes community entries only for the same country.
-
-The current source tree contains official wrapper artifacts for every country
-requested through FloAdmin tax-support tickets: Argentina, Algeria, Cameroon,
-Egypt, France, Ghana, the United Kingdom, Indonesia, Japan, Kenya, Morocco,
-Mexico, Nepal, Pakistan, the Philippines, Saudi Arabia, South Africa, Thailand,
-Turkey, Uganda, the United States, and Uzbekistan.
 
 Each new official wrapper contains an advanced and simple thermal invoice
 template with profiles for 32, 36, 40, 42, 44, and 48 printable columns. New
@@ -208,9 +195,8 @@ detached signature cover the full wrapper bytes.
 
 ## Tax-Pack Print Templates
 
-Tax-specific print templates are published with their country tax pack/plugin
-artifact. FloCafe core keeps only generic built-in receipt templates until the
-plugin-template loader/renderer contract is implemented.
+Compatible FloCafe builds load tax-specific print templates from published
+country-pack plugin artifacts.
 
 Each tax-pack artifact that includes print templates declares:
 

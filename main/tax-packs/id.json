@@ -3,13 +3,13 @@
   "id": "official-id",
   "publisher": "FreeOpenSourcePOS",
   "sourceType": "official",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "country": "ID",
   "jurisdiction": "*",
   "currency": "IDR",
   "effectiveFrom": "2026-09-06",
-  "publishedAt": "2026-09-06",
-  "minFloVersion": "2.4.0",
+  "publishedAt": "2026-11-27",
+  "minFloVersion": "3.5.6",
   "taxPoint": "finalized_at",
   "inclusivePricingDefault": false,
   "registrationNumberLabel": "NPWP",
@@ -20,7 +20,7 @@
   "categories": [
     {
       "id": "standard",
-      "label": "Restaurant Tax / PBJT (~10%, local — verify rate for your city/regency)",
+      "label": "PBJT makanan/minuman (10% jika sesuai Perda)",
       "ruleIds": [
         "pbjt"
       ]
@@ -59,6 +59,11 @@
       "ruleIds": [
         "pbjt"
       ]
+    },
+    {
+      "id": "no_tax",
+      "label": "PBJT tidak dipungut (sesuai ketentuan Perda)",
+      "ruleIds": []
     }
   ],
   "defaultCategories": {
@@ -72,7 +77,7 @@
   "rules": [
     {
       "id": "pbjt",
-      "label": "PBJT (restaurant tax)",
+      "label": "PBJT",
       "type": "percent",
       "categoryIds": [
         "standard",

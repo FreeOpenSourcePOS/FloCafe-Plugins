@@ -12,8 +12,10 @@ Availability depends on the FloCafe version and the scope of each pack.
 | --- | --- |
 | [Algeria](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-dz-v1.0.0) | 1.0.0 |
 | [Argentina](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ar-v1.0.0) | 1.0.0 |
+| [Belgium](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-be-v1.0.0) | 1.0.0 |
 | [Brazil](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-br-v1.0.0) | 1.0.0 |
 | [Cameroon](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-cm-v1.0.0) | 1.0.0 |
+| [Colombia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-co-v1.0.0) | 1.0.0 |
 | [Egypt](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-eg-v1.0.0) | 1.0.0 |
 | [France](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-fr-v1.0.0) | 1.0.0 |
 | [Ghana](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gh-v1.0.0) | 1.0.0 |
@@ -35,6 +37,7 @@ Availability depends on the FloCafe version and the scope of each pack.
 | [United Kingdom](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gb-v1.0.0) | 1.0.0 |
 | [United States](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-us-v1.0.0) | 1.0.0 |
 | [Uzbekistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-uz-v1.0.0) | 1.0.0 |
+| [Yemen](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ye-v1.0.0) | 1.0.0 |
 
 Brazil requires FloCafe 3.14.12 or newer and includes Brazilian Portuguese
 receipts and [opt-in 2026 IBS/CBS calculations](docs/brazil-restaurant-tax.md).

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "official-be",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "BE",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-11-27",
+  "publishedAt": "2026-11-27",
+  "minFloVersion": "3.5.6",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "TVA / BTW",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant and catering meals (table service)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "standard_vat",
+      "label": "Drinks served on site, or standard-rated takeaway",
+      "ruleIds": [
+        "vat-standard"
+      ]
+    },
+    {
+      "id": "takeaway_reduced",
+      "label": "Qualifying takeaway food and non-alcoholic drinks",
+      "ruleIds": [
+        "vat-reduced"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No VAT to collect (confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "TVA/BTW",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "12"
+    },
+    {
+      "id": "vat-standard",
+      "label": "TVA/BTW",
+      "type": "percent",
+      "categoryIds": [
+        "standard_vat"
+      ],
+      "rate": "21"
+    },
+    {
+      "id": "vat-reduced",
+      "label": "TVA/BTW",
+      "type": "percent",
+      "categoryIds": [
+        "takeaway_reduced"
+      ],
+      "rate": "6"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "registrationNumberFormat": {
+    "pattern": "^(?:BE)?[01]\\d{9}$",
+    "description": "TVA / BTW format"
+  }
+}

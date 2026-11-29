@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "official-co",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "CO",
+  "jurisdiction": "*",
+  "currency": "COP",
+  "effectiveFrom": "2026-11-27",
+  "publishedAt": "2026-11-27",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIT",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurante, bar o catering (responsable de INC)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "iva_general",
+      "label": "Franquicia o reventa gravada con IVA general",
+      "ruleIds": [
+        "iva-general"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "Sin impuesto a cobrar (no responsable o exclusión confirmada)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "INC",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "8"
+    },
+    {
+      "id": "iva-general",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "iva_general"
+      ],
+      "rate": "19"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  }
+}

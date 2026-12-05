@@ -95,10 +95,11 @@ test('signs and hashes the exact source artifact bytes', () => {
 });
 
 test('signs the exact full wrapper bytes for a country-pack plugin artifact', () => {
-  const innerPack = pack('official-india', 'IN', '1.0.5');
+  const innerPack = { ...pack('official-india', 'IN', '1.0.6'), minFloVersion: '3.2.0' };
   const wrapper = {
     artifactType: 'country-tax-pack-plugin',
     version: innerPack.version,
+    minFloVersion: '3.2.0',
     taxPack: innerPack,
     printTemplates: [],
   };
@@ -110,6 +111,128 @@ test('signs the exact full wrapper bytes for a country-pack plugin artifact', ()
   assert.deepEqual(artifactBytes, Buffer.from(artifactText));
   assert.equal(result.entry.digest, crypto.createHash('sha256').update(artifactBytes).digest('hex'));
   assert.equal(crypto.verify(null, artifactBytes, publicKey, Buffer.from(signatureText, 'base64')), true);
+});
+
+test('rejects wrapped artifacts with minFloVersion below 3.2.0 or mismatched wrapper minFloVersion', () => {
+  const lowPack = { ...pack('official-fr', 'FR', '1.0.1'), minFloVersion: '2.4.0' };
+  assert.throws(() => prepare({
+    name: 'wrapper-low-min-flo',
+    pack: lowPack,
+    artifactText: JSON.stringify({
+      artifactType: 'country-tax-pack-plugin',
+      version: '1.0.1',
+      minFloVersion: '2.4.0',
+      taxPack: lowPack,
+      printTemplates: [],
+    }),
+  }), /minFloVersion >= 3\.2\.0/);
+
+  const almostPack = { ...pack('official-fr', 'FR', '1.0.1'), minFloVersion: '3.1.9' };
+  assert.throws(() => prepare({
+    name: 'wrapper-3-1-9-min-flo',
+    pack: almostPack,
+    artifactText: JSON.stringify({
+      artifactType: 'country-tax-pack-plugin',
+      version: '1.0.1',
+      minFloVersion: '3.1.9',
+      taxPack: almostPack,
+      printTemplates: [],
+    }),
+  }), /minFloVersion >= 3\.2\.0/);
+
+  const validPack = { ...pack('official-fr', 'FR', '1.0.1'), minFloVersion: '3.2.0' };
+  assert.throws(() => prepare({
+    name: 'wrapper-min-flo-mismatch',
+    pack: validPack,
+    artifactText: JSON.stringify({
+      artifactType: 'country-tax-pack-plugin',
+      version: '1.0.1',
+      minFloVersion: '3.5.0',
+      taxPack: validPack,
+      printTemplates: [],
+    }),
+  }), /does not match taxPack\.minFloVersion/);
+});
+
+test('rejects wrapped artifacts whose widthProfiles overflow printer columns', () => {
+  const innerPack = { ...pack('official-ar', 'AR', '1.0.1'), minFloVersion: '3.2.0' };
+  const overflowingWrapper = {
+    artifactType: 'country-tax-pack-plugin',
+    version: '1.0.1',
+    minFloVersion: '3.2.0',
+    taxPack: innerPack,
+    printTemplates: [
+      {
+        id: 'ar.vat.tax-invoice.v1',
+        templatePayload: {
+          widthProfiles: [
+            {
+              columns: 40,
+              layout: {
+                lineItems: {
+                  gap: 1,
+                  columns: [
+                    { key: 'item', width: 20 },
+                    { key: 'quantity', width: 4 },
+                    { key: 'rate', width: 7 },
+                    { key: 'amount', width: 10 },
+                  ],
+                },
+                taxSummary: { labelWidth: 30, amountWidth: 9 },
+              },
+            },
+          ],
+        },
+      },
+    ],
+  };
+  assert.throws(() => prepare({
+    name: 'wrapper-width-overflow',
+    pack: innerPack,
+    artifactText: JSON.stringify(overflowingWrapper),
+  }), /widthProfile 40 overflows \(44 > 40\)/);
+});
+
+test('skips historical immutable versions in the same pack folder when preparing a newer tag', () => {
+  const fixture = path.join(root, 'skip-historical');
+  const packsDirectory = path.join(fixture, 'packs');
+  const outputDirectory = path.join(fixture, 'output');
+  const artifactDirectory = path.join(fixture, 'artifacts');
+  const legacyDir = path.join(artifactDirectory, 'official-ar', 'v1.0.0');
+  const nextDir = path.join(artifactDirectory, 'official-ar', 'v1.0.1');
+  fs.mkdirSync(packsDirectory, { recursive: true });
+  fs.mkdirSync(legacyDir, { recursive: true });
+  fs.mkdirSync(nextDir, { recursive: true });
+
+  const legacyPack = { ...pack('official-ar', 'AR', '1.0.0'), minFloVersion: '2.4.0' };
+  fs.writeFileSync(path.join(legacyDir, 'plugin.json'), JSON.stringify({
+    artifactType: 'country-tax-pack-plugin',
+    version: '1.0.0',
+    minFloVersion: '2.4.0',
+    taxPack: legacyPack,
+    printTemplates: [],
+  }));
+
+  const nextPack = { ...pack('official-ar', 'AR', '1.0.1'), minFloVersion: '3.2.0' };
+  fs.writeFileSync(path.join(nextDir, 'plugin.json'), JSON.stringify({
+    artifactType: 'country-tax-pack-plugin',
+    version: '1.0.1',
+    minFloVersion: '3.2.0',
+    taxPack: nextPack,
+    printTemplates: [],
+  }));
+
+  const result = prepareRelease({
+    tag: 'tax-pack-official-ar-v1.0.1',
+    packsDirectory,
+    pluginArtifactsDirectory: artifactDirectory,
+    outputDirectory,
+    signingKeyValue,
+    generatedAt: '2026-12-05T00:00:00.000Z',
+  });
+  assert.equal(result.entry.id, 'official-ar');
+  assert.equal(result.entry.version, '1.0.1');
+  assert.equal(result.entry.minFloVersion, '3.2.0');
 });
 
 test('rejects malformed release tags and wrapper version mismatches', () => {

@@ -54,13 +54,15 @@ The India wrapper includes two print templates:
 
 ## Compatibility
 
-`official-india@1.0.5` is a wrapped plugin artifact. FloCafe `3.2.0` and newer
-contain the wrapper-loader path that validates the full wrapper bytes while
-storing the inner `taxPack` as `packJson`.
+Wrapped `country-tax-pack-plugin` artifacts (including `official-india` and the
+official country wrappers) require FloCafe `3.2.0` or newer, which contains the
+wrapper-loader path that validates the full wrapper bytes while storing the
+inner `taxPack` as `packJson`.
 
 FloCafe builds older than `3.2.0` that only parse plain `CountryPack` JSON are
-expected to fail when installing wrapped artifacts. New wrapped plugins must
-therefore declare `minFloVersion: 3.2.0` or newer.
+expected to fail when installing wrapped artifacts. Wrapped plugins must
+therefore declare `minFloVersion: 3.2.0` or newer (enforced by
+`scripts/tax-packs/prepare-release.cjs` and CI).
 
 ## Unpublished country packs
 

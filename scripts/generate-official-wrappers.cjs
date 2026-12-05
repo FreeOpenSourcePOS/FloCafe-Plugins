@@ -5,11 +5,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
-const sourceDir = path.join(root, 'main', 'tax-packs');
-const wrapperDir = path.join(root, 'tax-packs');
+const defaultRoot = path.resolve(__dirname, '..');
 const publishedAt = '2026-09-06';
 const expansionPublishedAt = '2026-09-23';
+const MIN_WRAPPED_FLO_VERSION = '3.2.0';
+const UNPUBLISHED_COUNTRIES = new Set(['NZ', 'DK', 'NL', 'CH', 'HK']);
 
 const countries = {
   AU: {
@@ -79,6 +79,32 @@ function writeJson(file, value) {
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
+function compareSemver(left, right) {
+  const a = String(left || '0.0.0').split('.').map(Number);
+  const b = String(right || '0.0.0').split('.').map(Number);
+  return (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]);
+}
+
+function ensureMinWrappedVersion(version) {
+  if (!version || compareSemver(version, MIN_WRAPPED_FLO_VERSION) < 0) {
+    return MIN_WRAPPED_FLO_VERSION;
+  }
+  return version;
+}
+
+function writeSourceIfAllowed(file, value, overwrite) {
+  if (!overwrite && fs.existsSync(file)) {
+    const existing = readJson(file);
+    if (existing.version && compareSemver(existing.version, value.version) > 0) return;
+  }
+  writeJson(file, value);
+}
+
+function writeWrapperIfAllowed(file, value, overwrite) {
+  if (!overwrite && fs.existsSync(file)) return;
+  writeJson(file, value);
+}
+
 function allCategoryIds(pack) { return pack.categories.map((category) => category.id); }
 function rule(id, label, rate, categoryIds) {
   return { id, label, type: 'percent', categoryIds: [...categoryIds], rate };
@@ -99,7 +125,7 @@ function basePack(code, meta) {
     currency: meta.currency,
     effectiveFrom: effectiveDate,
     publishedAt: artifactDate,
-    minFloVersion: meta.minFloVersion || '2.4.0',
+    minFloVersion: meta.minFloVersion || MIN_WRAPPED_FLO_VERSION,
     taxPoint: 'finalized_at',
     inclusivePricingDefault: true,
     registrationNumberLabel: meta.registration,
@@ -194,11 +220,11 @@ function addSpecialCategories(pack, meta) {
   return pack;
 }
 
-function template(code, name, simple = false, registrationLabel = 'TAX ID', exactProfileWidths = false) {
+function template(code, name, simple = false, registrationLabel = 'TAX ID', exactProfileWidths = true) {
   const profiles = [32, 36, 40, 42, 44, 48].map((columns) => {
     const narrow = columns <= 36;
-    // Preserve the already-published layouts byte-for-byte. New artifacts opt
-    // into profiles whose column widths plus gaps equal the printer width.
+    // Default to exact profiles whose column widths plus gaps fit within the
+    // printer width so thermal receipts never truncate line-item totals.
     const item = narrow
       ? columns - 14
       : columns - (exactProfileWidths ? (simple ? 16 : 24) : (simple ? 13 : 20));
@@ -230,71 +256,118 @@ function template(code, name, simple = false, registrationLabel = 'TAX ID', exac
 }
 
 function makeWrapper(pack, name, meta = {}) {
+  const minFloVersion = ensureMinWrappedVersion(meta.minFloVersion || pack.minFloVersion);
+  const normalizedPack = pack.minFloVersion === minFloVersion ? pack : { ...pack, minFloVersion };
   return {
     schemaVersion: 1,
     artifactType: 'country-tax-pack-plugin',
-    id: `tax-pack-${pack.id}`,
+    id: `tax-pack-${normalizedPack.id}`,
     displayName: `${name} Official Tax Pack`,
     publisher: 'FreeOpenSourcePOS',
-    version: pack.version,
-    country: pack.country,
-    jurisdiction: pack.jurisdiction,
-    publishedAt: pack.publishedAt,
-    minFloVersion: pack.minFloVersion,
-    taxPack: pack,
+    version: normalizedPack.version,
+    country: normalizedPack.country,
+    jurisdiction: normalizedPack.jurisdiction,
+    publishedAt: normalizedPack.publishedAt,
+    minFloVersion,
+    taxPack: normalizedPack,
     printTemplates: [
-      template(pack.country, name, false, meta.templateRegistration, meta.exactProfileWidths),
-      template(pack.country, name, true, meta.templateRegistration, meta.exactProfileWidths),
+      template(normalizedPack.country, name, false, meta.templateRegistration, meta.exactProfileWidths),
+      template(normalizedPack.country, name, true, meta.templateRegistration, meta.exactProfileWidths),
     ],
   };
 }
 
-for (const [code, meta] of Object.entries(countries)) {
-  const pack = customizePack(addSpecialCategories(basePack(code, meta), meta));
-  writeJson(path.join(sourceDir, `${code.toLowerCase()}.json`), pack);
-  writeJson(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, meta.name, meta));
-}
-
-for (const source of fs.readdirSync(sourceDir).filter((file) => file.startsWith('community-') && file.endsWith('.json'))) {
-  const pack = readJson(path.join(sourceDir, source));
-  const code = pack.country;
-  const name = ({ AR: 'Argentina', FR: 'France', GH: 'Ghana', ID: 'Indonesia', JP: 'Japan', MX: 'Mexico', NP: 'Nepal', PK: 'Pakistan', PH: 'Philippines', SA: 'Saudi Arabia', ZA: 'South Africa', US: 'United States', UZ: 'Uzbekistan' })[code];
-  if (!name) continue;
-  pack.id = `official-${code.toLowerCase()}`;
-  pack.publisher = 'FreeOpenSourcePOS';
-  pack.sourceType = 'official';
-  pack.version = '1.0.0';
-  pack.publishedAt = publishedAt;
-  pack.effectiveFrom = publishedAt;
-  if (code === 'GH') {
-    pack.categories.forEach((c) => { c.label = c.id === 'standard' ? 'Standard food and restaurant supply (VAT 15% + NHIL 2.5% + GETFund 2.5%)' : c.label; });
+function parseArgs(argv) {
+  const flags = { includeUnpublished: false, overwrite: false };
+  for (const arg of argv) {
+    if (arg === '--include-unpublished') flags.includeUnpublished = true;
+    else if (arg === '--overwrite') flags.overwrite = true;
+    else throw new Error(`Unknown flag: ${arg}`);
   }
-  if (code === 'US') {
-    pack.categories.forEach((c) => { c.label = c.id === 'standard' ? 'Merchant-configured state/local sales tax' : c.label; });
-    pack.rules[0].id = 'sales-tax-local';
-    pack.rules[0].label = 'Sales Tax (merchant-configured state/local rate)';
-    pack.rules[0].rate = '0';
-    pack.categories.forEach((c) => { c.ruleIds = ['sales-tax-local']; });
+  return flags;
+}
+
+function run({ root = defaultRoot, includeUnpublished = false, overwrite = false } = {}) {
+  const sourceDir = path.join(root, 'main', 'tax-packs');
+  const wrapperDir = path.join(root, 'tax-packs');
+
+  for (const [code, meta] of Object.entries(countries)) {
+    if (UNPUBLISHED_COUNTRIES.has(code) && !includeUnpublished) continue;
+    const pack = customizePack(addSpecialCategories(basePack(code, meta), meta));
+    writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack, overwrite);
+    writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, meta.name, meta), overwrite);
   }
-  writeJson(path.join(sourceDir, `${code.toLowerCase()}.json`), pack);
-  writeJson(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name));
+
+  if (fs.existsSync(sourceDir)) {
+    for (const source of fs.readdirSync(sourceDir).filter((file) => file.startsWith('community-') && file.endsWith('.json'))) {
+      const pack = readJson(path.join(sourceDir, source));
+      const code = pack.country;
+      const name = ({ AR: 'Argentina', FR: 'France', GH: 'Ghana', ID: 'Indonesia', JP: 'Japan', MX: 'Mexico', NP: 'Nepal', PK: 'Pakistan', PH: 'Philippines', SA: 'Saudi Arabia', ZA: 'South Africa', US: 'United States', UZ: 'Uzbekistan' })[code];
+      if (!name) continue;
+      pack.id = `official-${code.toLowerCase()}`;
+      pack.publisher = 'FreeOpenSourcePOS';
+      pack.sourceType = 'official';
+      pack.version = '1.0.0';
+      pack.publishedAt = publishedAt;
+      pack.effectiveFrom = publishedAt;
+      pack.minFloVersion = ensureMinWrappedVersion(pack.minFloVersion);
+      if (code === 'GH') {
+        pack.categories.forEach((c) => { c.label = c.id === 'standard' ? 'Standard food and restaurant supply (VAT 15% + NHIL 2.5% + GETFund 2.5%)' : c.label; });
+      }
+      if (code === 'US') {
+        pack.categories.forEach((c) => { c.label = c.id === 'standard' ? 'Merchant-configured state/local sales tax' : c.label; });
+        pack.rules[0].id = 'sales-tax-local';
+        pack.rules[0].label = 'Sales Tax (merchant-configured state/local rate)';
+        pack.rules[0].rate = '0';
+        pack.categories.forEach((c) => { c.ruleIds = ['sales-tax-local']; });
+      }
+      writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack, overwrite);
+      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name), overwrite);
+    }
+
+    // Wrap Thailand's existing official source pack as well so every official
+    // country source has the same receipt-template surface.
+    for (const source of ['th.json', 'in.json']) {
+      const sourcePath = path.join(sourceDir, source);
+      if (!fs.existsSync(sourcePath)) continue;
+      const pack = readJson(sourcePath);
+      if (pack.country === 'IN') continue; // India wrapper is maintained directly.
+      const name = pack.country === 'TH' ? 'Thailand' : 'India';
+      pack.minFloVersion = ensureMinWrappedVersion(pack.minFloVersion);
+      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name), overwrite);
+    }
+  }
+
+  // Preserve historical immutable ZA cleanup release without overwriting if already present.
+  const zaBaseFile = path.join(wrapperDir, 'official-za', 'v1.0.0', 'plugin.json');
+  const cleanupFile = path.join(wrapperDir, 'official-za', 'v1.0.1', 'plugin.json');
+  if (fs.existsSync(zaBaseFile) && (overwrite || !fs.existsSync(cleanupFile))) {
+    const cleanup = readJson(zaBaseFile);
+    cleanup.version = '1.0.1';
+    cleanup.taxPack.version = '1.0.1';
+    cleanup.taxPack.publishedAt = publishedAt;
+    cleanup.publishedAt = publishedAt;
+    writeWrapperIfAllowed(cleanupFile, cleanup, overwrite);
+  }
 }
 
-// Wrap Thailand's existing official source pack as well so every official
-// country source has the same receipt-template surface.
-for (const source of ['th.json', 'in.json']) {
-  const pack = readJson(path.join(sourceDir, source));
-  if (pack.country === 'IN') continue; // India v1.0.5 is immutable and complete.
-  const name = pack.country === 'TH' ? 'Thailand' : 'India';
-  writeJson(path.join(wrapperDir, pack.id, `v1.0.0`, 'plugin.json'), makeWrapper(pack, name));
+if (require.main === module) {
+  try {
+    const flags = parseArgs(process.argv.slice(2));
+    run(flags);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
 }
 
-// One immutable catalog-cleanup release removes the superseded community IDs
-// from the cumulative catalog without rewriting any already-published bytes.
-const cleanupFile = path.join(wrapperDir, 'official-za', 'v1.0.1', 'plugin.json');
-const cleanup = readJson(path.join(wrapperDir, 'official-za', 'v1.0.0', 'plugin.json'));
-cleanup.version = '1.0.1';
-cleanup.taxPack.version = '1.0.1';
-cleanup.taxPack.publishedAt = publishedAt;
-cleanup.publishedAt = publishedAt;
-writeJson(cleanupFile, cleanup);
+module.exports = {
+  MIN_WRAPPED_FLO_VERSION,
+  UNPUBLISHED_COUNTRIES,
+  countries,
+  basePack,
+  template,
+  makeWrapper,
+  parseArgs,
+  run,
+};

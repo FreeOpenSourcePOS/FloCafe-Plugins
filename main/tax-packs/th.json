@@ -2,23 +2,59 @@
   "schemaVersion": 1,
   "id": "official-thailand",
   "publisher": "FreeOpenSourcePOS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "country": "TH",
   "jurisdiction": "*",
   "currency": "THB",
   "effectiveFrom": "2026-01-01",
-  "publishedAt": "2026-01-01",
-  "minFloVersion": "2.4.0",
+  "publishedAt": "2026-12-05",
+  "minFloVersion": "3.2.0",
   "taxPoint": "finalized_at",
   "inclusivePricingDefault": false,
   "registrationNumberLabel": "Tax ID",
   "categories": [
-    { "id": "standard", "label": "Standard", "ruleIds": ["vat"] },
-    { "id": "packaging", "label": "Packaging", "ruleIds": ["vat"] },
-    { "id": "delivery", "label": "Delivery", "ruleIds": ["vat"] },
-    { "id": "service_charge", "label": "Service charge", "ruleIds": ["vat"] },
-    { "id": "addon", "label": "Add-on", "ruleIds": ["vat"] },
-    { "id": "unclassified", "label": "Unclassified", "ruleIds": ["vat"] }
+    {
+      "id": "standard",
+      "label": "Standard",
+      "ruleIds": [
+        "vat"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "vat"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "vat"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "vat"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Add-on",
+      "ruleIds": [
+        "vat"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "vat"
+      ]
+    }
   ],
   "defaultCategories": {
     "product": "standard",
@@ -33,7 +69,14 @@
       "id": "vat",
       "label": "VAT",
       "type": "percent",
-      "categoryIds": ["standard", "packaging", "delivery", "service_charge", "addon", "unclassified"],
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
       "rate": "7"
     }
   ],

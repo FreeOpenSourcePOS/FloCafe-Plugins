@@ -179,9 +179,22 @@ test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVers
     }
   }
 
+  assert.deepEqual(generator.parseArgs([]), { includeUnpublished: false });
+  assert.deepEqual(generator.parseArgs(['--include-unpublished']), { includeUnpublished: true });
+  assert.throws(() => generator.parseArgs(['--overwrite']), /Unknown flag: --overwrite/);
+
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'flocafe-generator-test-'));
   try {
+    const immutableWrapperPath = path.join(tmpRoot, 'tax-packs', 'official-au', 'v1.0.0', 'plugin.json');
+    const newerSourcePath = path.join(tmpRoot, 'main', 'tax-packs', 'au.json');
+    fs.mkdirSync(path.dirname(immutableWrapperPath), { recursive: true });
+    fs.mkdirSync(path.dirname(newerSourcePath), { recursive: true });
+    fs.writeFileSync(immutableWrapperPath, '{"sentinel":true}\n');
+    fs.writeFileSync(newerSourcePath, '{"version":"1.0.1","sentinel":true}\n');
+
     generator.run({ root: tmpRoot, includeUnpublished: false });
+    assert.equal(fs.readFileSync(immutableWrapperPath, 'utf8'), '{"sentinel":true}\n');
+    assert.equal(fs.readFileSync(newerSourcePath, 'utf8'), '{"version":"1.0.1","sentinel":true}\n');
     for (const code of EXPECTED_UNPUBLISHED_COUNTRIES) {
       assert.equal(
         fs.existsSync(path.join(tmpRoot, 'tax-packs', `official-${code.toLowerCase()}`, 'v1.0.0', 'plugin.json')),

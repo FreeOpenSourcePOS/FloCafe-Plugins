@@ -87,8 +87,8 @@ function ensureMinWrappedVersion(version) {
   return version;
 }
 
-function writeSourceIfAllowed(file, value, overwrite) {
-  if (!overwrite && fs.existsSync(file)) {
+function writeSourceIfAllowed(file, value) {
+  if (fs.existsSync(file)) {
     const existing = readJson(file);
     const cmp = compareSemver(existing.version, value.version);
     if (cmp !== null && cmp > 0) return;
@@ -96,8 +96,8 @@ function writeSourceIfAllowed(file, value, overwrite) {
   writeJson(file, value);
 }
 
-function writeWrapperIfAllowed(file, value, overwrite) {
-  if (!overwrite && fs.existsSync(file)) return;
+function writeWrapperIfAllowed(file, value) {
+  if (fs.existsSync(file)) return;
   writeJson(file, value);
 }
 
@@ -274,24 +274,23 @@ function makeWrapper(pack, name, meta = {}) {
 }
 
 function parseArgs(argv) {
-  const flags = { includeUnpublished: false, overwrite: false };
+  const flags = { includeUnpublished: false };
   for (const arg of argv) {
     if (arg === '--include-unpublished') flags.includeUnpublished = true;
-    else if (arg === '--overwrite') flags.overwrite = true;
     else throw new Error(`Unknown flag: ${arg}`);
   }
   return flags;
 }
 
-function run({ root = defaultRoot, includeUnpublished = false, overwrite = false } = {}) {
+function run({ root = defaultRoot, includeUnpublished = false } = {}) {
   const sourceDir = path.join(root, 'main', 'tax-packs');
   const wrapperDir = path.join(root, 'tax-packs');
 
   for (const [code, meta] of Object.entries(countries)) {
     if (UNPUBLISHED_COUNTRIES.has(code) && !includeUnpublished) continue;
     const pack = customizePack(addSpecialCategories(basePack(code, meta), meta));
-    writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack, overwrite);
-    writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, meta.name, meta), overwrite);
+    writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack);
+    writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, meta.name, meta));
   }
 
   if (fs.existsSync(sourceDir)) {
@@ -317,8 +316,8 @@ function run({ root = defaultRoot, includeUnpublished = false, overwrite = false
         pack.rules[0].rate = '0';
         pack.categories.forEach((c) => { c.ruleIds = ['sales-tax-local']; });
       }
-      writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack, overwrite);
-      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name), overwrite);
+      writeSourceIfAllowed(path.join(sourceDir, `${code.toLowerCase()}.json`), pack);
+      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name));
     }
 
     // Wrap Thailand's existing official source pack as well so every official
@@ -330,20 +329,20 @@ function run({ root = defaultRoot, includeUnpublished = false, overwrite = false
       if (pack.country === 'IN') continue; // India wrapper is maintained directly.
       const name = pack.country === 'TH' ? 'Thailand' : 'India';
       pack.minFloVersion = ensureMinWrappedVersion(pack.minFloVersion);
-      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name), overwrite);
+      writeWrapperIfAllowed(path.join(wrapperDir, pack.id, `v${pack.version}`, 'plugin.json'), makeWrapper(pack, name));
     }
   }
 
   // Preserve historical immutable ZA cleanup release without overwriting if already present.
   const zaBaseFile = path.join(wrapperDir, 'official-za', 'v1.0.0', 'plugin.json');
   const cleanupFile = path.join(wrapperDir, 'official-za', 'v1.0.1', 'plugin.json');
-  if (fs.existsSync(zaBaseFile) && (overwrite || !fs.existsSync(cleanupFile))) {
+  if (fs.existsSync(zaBaseFile) && !fs.existsSync(cleanupFile)) {
     const cleanup = readJson(zaBaseFile);
     cleanup.version = '1.0.1';
     cleanup.taxPack.version = '1.0.1';
     cleanup.taxPack.publishedAt = publishedAt;
     cleanup.publishedAt = publishedAt;
-    writeWrapperIfAllowed(cleanupFile, cleanup, overwrite);
+    writeWrapperIfAllowed(cleanupFile, cleanup);
   }
 }
 

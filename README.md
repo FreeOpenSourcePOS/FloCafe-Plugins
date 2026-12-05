@@ -71,11 +71,6 @@ and are awaiting signed public releases. The September research also covers
 Canada, China, Russia, and other expansion markets. See the
 [country tax research](docs/country-tax-research-2026-09-23.md).
 
-`tax-packs/official-india/v1.0.5/plugin.json` is the India wrapper source for
-the fuller GST receipt anatomy. It keeps the printer-column template contract
-from `1.0.2` and adds declarative sections for the bill, payments, tax breakup,
-footer, and a companion KOT recipe.
-
 ## Capability Plugin Direction
 
 This repository is the public home for FloCafe's signed plugin artifacts. The
@@ -244,8 +239,8 @@ profile. It must not squeeze a wider profile onto a smaller printer.
 The India GST template is a FloCafe-native declarative template. Its receipt
 shape is: centered brand/table/customer header, line-item columns, item
 notes/addons, discounts, totals, payment lines, loyalty, tax breakup, GST/footer
-lines, cut, and optional cash-drawer pulse. FloCafe data bindings and renderer
-behavior remain owned by FloCafe core.
+lines, cut, optional cash-drawer pulse, and a companion KOT recipe. FloCafe
+data bindings and renderer behavior remain owned by FloCafe core.
 
 Only source artifacts that are expected to install in the matching FloCafe
 loader branch should live under `tax-packs/`. Remove experimental wrappers or

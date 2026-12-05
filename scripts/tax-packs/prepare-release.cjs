@@ -8,6 +8,101 @@ const { createHash, createPrivateKey, sign } = require('crypto');
 
 const REPOSITORY = 'FreeOpenSourcePOS/FloCafe-Plugins';
 const TAG_PATTERN = /^tax-pack-([a-z0-9][a-z0-9-]*)-v(\d+\.\d+\.\d+)$/;
+const SEMVER_PATTERN = /^(\d+)\.(\d+)\.(\d+)$/;
+const MIN_WRAPPED_FLO_VERSION = '3.2.0';
+
+function parseSemver(version) {
+  if (typeof version !== 'string') return null;
+  const match = SEMVER_PATTERN.exec(version);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function compareSemver(left, right) {
+  const a = parseSemver(left);
+  const b = parseSemver(right);
+  if (!a || !b) return null;
+  return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+function validateWrappedArtifact(artifact, pack, filePath) {
+  const packCmp = compareSemver(pack.minFloVersion, MIN_WRAPPED_FLO_VERSION);
+  if (packCmp === null || packCmp < 0) {
+    throw new Error(
+      `${filePath}: wrapped country-tax-pack-plugin requires minFloVersion >= ${MIN_WRAPPED_FLO_VERSION} (got ${pack.minFloVersion ?? 'missing'})`,
+    );
+  }
+  if (artifact.minFloVersion !== undefined) {
+    const wrapperCmp = compareSemver(artifact.minFloVersion, MIN_WRAPPED_FLO_VERSION);
+    if (wrapperCmp === null || wrapperCmp < 0) {
+      throw new Error(
+        `${filePath}: wrapped country-tax-pack-plugin requires wrapper minFloVersion >= ${MIN_WRAPPED_FLO_VERSION} (got ${artifact.minFloVersion})`,
+      );
+    }
+    if (artifact.minFloVersion !== pack.minFloVersion) {
+      throw new Error(
+        `${filePath}: wrapper minFloVersion (${artifact.minFloVersion}) does not match taxPack.minFloVersion (${pack.minFloVersion})`,
+      );
+    }
+  }
+  for (const template of artifact.printTemplates) {
+    const profiles = template?.templatePayload?.widthProfiles;
+    if (!Array.isArray(profiles)) continue;
+    const templateId = template?.id || 'unknown';
+    for (const profile of profiles) {
+      if (!Number.isInteger(profile?.columns) || profile.columns <= 0) {
+        throw new Error(
+          `${filePath}: template ${templateId} widthProfile has invalid columns (${profile?.columns})`,
+        );
+      }
+      const lineItems = profile.layout?.lineItems;
+      if (lineItems && Array.isArray(lineItems.columns) && lineItems.columns.length > 0) {
+        const gap = lineItems.gap === undefined ? 0 : lineItems.gap;
+        if (!Number.isInteger(gap) || gap < 0) {
+          throw new Error(
+            `${filePath}: template ${templateId} widthProfile ${profile.columns} has invalid lineItems.gap (${lineItems.gap})`,
+          );
+        }
+        let colWidthSum = 0;
+        for (const col of lineItems.columns) {
+          if (!Number.isInteger(col?.width) || col.width <= 0) {
+            throw new Error(
+              `${filePath}: template ${templateId} widthProfile ${profile.columns} column ${col?.key || 'unknown'} has invalid width (${col?.width})`,
+            );
+          }
+          colWidthSum += col.width;
+        }
+        const widthSum = colWidthSum + gap * Math.max(0, lineItems.columns.length - 1);
+        if (widthSum > profile.columns) {
+          throw new Error(
+            `${filePath}: template ${templateId} widthProfile ${profile.columns} overflows (${widthSum} > ${profile.columns})`,
+          );
+        }
+      }
+      const taxSummary = profile.layout?.taxSummary;
+      if (taxSummary !== undefined) {
+        if (
+          !taxSummary
+          || typeof taxSummary !== 'object'
+          || !Number.isInteger(taxSummary.labelWidth)
+          || taxSummary.labelWidth < 0
+          || !Number.isInteger(taxSummary.amountWidth)
+          || taxSummary.amountWidth < 0
+        ) {
+          throw new Error(
+            `${filePath}: template ${templateId} taxSummary at ${profile.columns} cols has invalid widths`,
+          );
+        }
+        const summarySum = taxSummary.labelWidth + taxSummary.amountWidth + 1;
+        if (summarySum > profile.columns) {
+          throw new Error(
+            `${filePath}: template ${templateId} taxSummary at ${profile.columns} cols overflows (${summarySum} > ${profile.columns})`,
+          );
+        }
+      }
+    }
+  }
+}
 
 function parseArgs(argv) {
   const args = {};
@@ -84,6 +179,9 @@ function readPackForTag(tag, packsDirectory, pluginArtifactsDirectory) {
       throw new Error(`Tag version ${version} does not match ${file}'s artifact/tax pack version`);
     }
     if (pack.publisher === 'local') throw new Error('Local packs cannot be published');
+    if (artifact?.artifactType === 'country-tax-pack-plugin') {
+      validateWrappedArtifact(artifact, pack, file);
+    }
     return { artifact, pack, artifactJson };
   }
   throw new Error(`No country pack artifact JSON has id ${packId}`);
@@ -175,8 +273,11 @@ if (require.main === module) {
 }
 
 module.exports = {
+  MIN_WRAPPED_FLO_VERSION,
   TAG_PATTERN,
+  compareSemver,
   loadSigningKey,
   prepareRelease,
   readPackForTag,
+  validateWrappedArtifact,
 };

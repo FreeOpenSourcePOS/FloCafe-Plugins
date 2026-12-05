@@ -21,8 +21,6 @@ and capability plugins.
 - `official-india@1.0.5` requires the FloCafe wrapper-loader path and supports
   printable column profiles.
 - Older released FloCafe builds that only parse plain `CountryPack` JSON may fail to install India from the latest catalog.
-- Thailand is intentionally not in the active catalog while the India
-  wrapper-template path is being tested.
 
 ## India GST Template Contract
 
@@ -53,7 +51,7 @@ Official templates should ship `templatePayload.widthProfiles` for all six
 widths when practical. Core is expected to choose exact match first, then the
 nearest smaller profile, and never render a wider layout on a smaller printer.
 
-`tax-packs/official-india/v1.0.5/plugin.json` is the source artifact for the
+`tax-packs/official-india/v1.0.6/plugin.json` is the source artifact for the
 fuller GST thermal invoice payload. Each template keeps the same renderer,
 payload format, and six width profiles, and adds FloCafe-native declarative
 sections for brand/table/customer header, invoice identity, item grid, item

@@ -54,13 +54,15 @@ The India wrapper includes two print templates:
 
 ## Compatibility
 
-`official-india@1.0.5` is a wrapped plugin artifact. FloCafe `3.2.0` and newer
-contain the wrapper-loader path that validates the full wrapper bytes while
-storing the inner `taxPack` as `packJson`.
+Wrapped `country-tax-pack-plugin` artifacts (including `official-india` and the
+official country wrappers) require FloCafe `3.2.0` or newer, which contains the
+wrapper-loader path that validates the full wrapper bytes while storing the
+inner `taxPack` as `packJson`.
 
 FloCafe builds older than `3.2.0` that only parse plain `CountryPack` JSON are
-expected to fail when installing wrapped artifacts. New wrapped plugins must
-therefore declare `minFloVersion: 3.2.0` or newer.
+expected to fail when installing wrapped artifacts. Wrapped plugins must
+therefore declare `minFloVersion: 3.2.0` or newer (enforced by
+`scripts/tax-packs/prepare-release.cjs` and CI).
 
 ## Unpublished country packs
 
@@ -68,11 +70,6 @@ Australia, Germany, Italy, and Vietnam have wrapper sources in the repository
 and are awaiting signed public releases. The September research also covers
 Canada, China, Russia, and other expansion markets. See the
 [country tax research](docs/country-tax-research-2026-09-23.md).
-
-`tax-packs/official-india/v1.0.5/plugin.json` is the India wrapper source for
-the fuller GST receipt anatomy. It keeps the printer-column template contract
-from `1.0.2` and adds declarative sections for the bill, payments, tax breakup,
-footer, and a companion KOT recipe.
 
 ## Capability Plugin Direction
 
@@ -242,8 +239,8 @@ profile. It must not squeeze a wider profile onto a smaller printer.
 The India GST template is a FloCafe-native declarative template. Its receipt
 shape is: centered brand/table/customer header, line-item columns, item
 notes/addons, discounts, totals, payment lines, loyalty, tax breakup, GST/footer
-lines, cut, and optional cash-drawer pulse. FloCafe data bindings and renderer
-behavior remain owned by FloCafe core.
+lines, cut, optional cash-drawer pulse, and a companion KOT recipe. FloCafe
+data bindings and renderer behavior remain owned by FloCafe core.
 
 Only source artifacts that are expected to install in the matching FloCafe
 loader branch should live under `tax-packs/`. Remove experimental wrappers or

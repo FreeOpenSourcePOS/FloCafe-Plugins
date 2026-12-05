@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { buildCatalog } = require('../scripts/tax-packs/build-catalog.cjs');
+const { buildCatalog, selectCatalogReleaseTag } = require('../scripts/tax-packs/build-catalog.cjs');
 
 function entry(id, country, version = '1.0.0') {
   const tag = `tax-pack-${id}-v${version}`;
@@ -51,4 +51,30 @@ test('drops a community pack only where an official one exists', () => {
 test('fails when a release lacks its own entry', () => {
   const broken = { tag: 'tax-pack-official-be-v1.0.0', catalog: { schemaVersion: 1, packs: [] } };
   assert.throws(() => buildCatalog([broken]), /no entry for its own release/);
+});
+
+test('selectCatalogReleaseTag picks the newest published active release regardless of API order', () => {
+  const catalog = {
+    schemaVersion: 1,
+    packs: [
+      entry('official-ye', 'YE', '1.0.0'),
+      entry('official-id', 'ID', '1.0.1'),
+    ],
+  };
+  const releases = [
+    { id: 10, tag_name: 'tax-pack-official-ye-v1.0.0', draft: false, prerelease: false, published_at: '2026-11-29T19:41:39Z' },
+    { id: 11, tag_name: 'tax-pack-official-id-v1.0.1', draft: false, prerelease: false, published_at: '2026-11-29T19:54:35Z' },
+    { id: 12, tag_name: 'tax-pack-official-id-v1.0.0', draft: false, prerelease: false, published_at: '2026-12-01T00:00:00Z' },
+    { id: 13, tag_name: 'tax-pack-official-br-v1.0.0', draft: true, prerelease: false, published_at: '2026-12-02T00:00:00Z' },
+    { id: 14, tag_name: 'v9.9.9', draft: false, prerelease: false, published_at: '2026-12-03T00:00:00Z' },
+  ];
+  assert.equal(selectCatalogReleaseTag(releases, catalog), 'tax-pack-official-id-v1.0.1');
+});
+
+test('selectCatalogReleaseTag fails when no active published release matches the catalog', () => {
+  const catalog = { schemaVersion: 1, packs: [entry('official-id', 'ID', '1.0.1')] };
+  assert.throws(
+    () => selectCatalogReleaseTag([{ id: 1, tag_name: 'tax-pack-official-id-v1.0.0', draft: false, prerelease: false, published_at: '2026-11-29T00:00:00Z' }], catalog),
+    /No published active tax-pack release/,
+  );
 });

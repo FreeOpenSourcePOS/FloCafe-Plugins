@@ -48,8 +48,46 @@ function buildCatalog(releases, generatedAt = new Date().toISOString()) {
   return { schemaVersion: 1, generatedAt, packs };
 }
 
+function selectCatalogReleaseTag(releases, catalog) {
+  if (!Array.isArray(releases)) throw new Error('Releases metadata must be an array');
+  if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.packs)) {
+    throw new Error('Catalog has an unsupported schema');
+  }
+  const activeKeys = new Set(catalog.packs.map((entry) => `${entry.id}@${entry.version}`));
+  const candidates = releases
+    .filter((release) => {
+      if (!release || release.draft || release.prerelease) return false;
+      const match = TAG_PATTERN.exec(release.tag_name || '');
+      if (!match) return false;
+      const [, id, version] = match;
+      return activeKeys.has(`${id}@${version}`);
+    })
+    .sort((left, right) => {
+      const leftTime = Date.parse(left.published_at || left.created_at || '') || 0;
+      const rightTime = Date.parse(right.published_at || right.created_at || '') || 0;
+      return (leftTime - rightTime)
+        || ((left.id || 0) - (right.id || 0))
+        || String(left.tag_name).localeCompare(String(right.tag_name));
+    });
+  if (candidates.length === 0) {
+    throw new Error('No published active tax-pack release found to host catalog.json');
+  }
+  return candidates[candidates.length - 1].tag_name;
+}
+
 // --releases is a directory holding one <tag>.json catalog per published release.
+// --select-tag <releases.json> --catalog <catalog.json> prints the newest active release tag.
 function main(argv) {
+  if (argv[0] === '--select-tag') {
+    const [, releasesPath, catalogFlag, catalogPath] = argv;
+    if (!releasesPath || catalogFlag !== '--catalog' || !catalogPath) {
+      throw new Error('Usage: build-catalog.cjs --select-tag <releases.json> --catalog <catalog.json>');
+    }
+    const releases = JSON.parse(fs.readFileSync(releasesPath, 'utf8'));
+    const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    console.log(selectCatalogReleaseTag(releases, catalog));
+    return;
+  }
   const [releasesFlag, directory, outputFlag, output] = argv;
   if (releasesFlag !== '--releases' || !directory || outputFlag !== '--output' || !output) {
     throw new Error('Usage: build-catalog.cjs --releases <directory> --output <catalog.json>');
@@ -75,4 +113,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { buildCatalog };
+module.exports = { buildCatalog, selectCatalogReleaseTag };

@@ -6,12 +6,14 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const {
-  MIN_WRAPPED_FLO_VERSION,
   compareSemver,
   readPackForTag,
   validateWrappedArtifact,
 } = require('../scripts/tax-packs/prepare-release.cjs');
 const generator = require('../scripts/generate-official-wrappers.cjs');
+
+const EXPECTED_MIN_WRAPPED_FLO_VERSION = '3.2.0';
+const EXPECTED_UNPUBLISHED_COUNTRIES = ['NZ', 'DK', 'NL', 'CH', 'HK'];
 
 const repoRoot = path.resolve(__dirname, '..');
 const taxPacksDir = path.join(repoRoot, 'tax-packs');
@@ -84,25 +86,29 @@ test('every latest wrapped plugin satisfies minFloVersion >= 3.2.0 and thermal c
     const file = path.join(taxPacksDir, packId, `v${latestVersion}`, 'plugin.json');
     const artifact = JSON.parse(fs.readFileSync(file, 'utf8'));
 
+    const wrapperMinCmp = compareSemver(artifact.minFloVersion, EXPECTED_MIN_WRAPPED_FLO_VERSION);
     assert.ok(
-      compareSemver(artifact.minFloVersion, MIN_WRAPPED_FLO_VERSION) >= 0,
-      `${file}: minFloVersion ${artifact.minFloVersion} must be >= ${MIN_WRAPPED_FLO_VERSION}`,
+      wrapperMinCmp !== null && wrapperMinCmp >= 0,
+      `${file}: minFloVersion ${artifact.minFloVersion} must be >= ${EXPECTED_MIN_WRAPPED_FLO_VERSION}`,
     );
+    const packMinCmp = compareSemver(artifact.taxPack.minFloVersion, EXPECTED_MIN_WRAPPED_FLO_VERSION);
     assert.ok(
-      compareSemver(artifact.taxPack.minFloVersion, MIN_WRAPPED_FLO_VERSION) >= 0,
-      `${file}: taxPack.minFloVersion ${artifact.taxPack.minFloVersion} must be >= ${MIN_WRAPPED_FLO_VERSION}`,
+      packMinCmp !== null && packMinCmp >= 0,
+      `${file}: taxPack.minFloVersion ${artifact.taxPack.minFloVersion} must be >= ${EXPECTED_MIN_WRAPPED_FLO_VERSION}`,
     );
 
     for (const tpl of artifact.printTemplates) {
       const profiles = tpl.templatePayload?.widthProfiles || [];
       assert.ok(profiles.length > 0, `${file}: ${tpl.id} must declare widthProfiles`);
       for (const profile of profiles) {
+        assert.ok(Number.isInteger(profile.columns) && profile.columns > 0, `${file}: ${tpl.id} widthProfile columns must be positive integer`);
         const lineItems = profile.layout?.lineItems;
         assert.ok(lineItems && Array.isArray(lineItems.columns) && lineItems.columns.length > 0, `${file}: ${tpl.id}@${profile.columns} missing lineItems.columns`);
         for (const col of lineItems.columns) {
           assert.ok(Number.isInteger(col.width) && col.width > 0, `${file}: ${tpl.id}@${profile.columns} col ${col.key} width must be positive integer`);
         }
-        const gap = lineItems.gap ?? 0;
+        const gap = lineItems.gap === undefined ? 0 : lineItems.gap;
+        assert.ok(Number.isInteger(gap) && gap >= 0, `${file}: ${tpl.id}@${profile.columns} lineItems.gap must be non-negative integer`);
         const widthSum = lineItems.columns.reduce((sum, col) => sum + col.width, 0)
           + gap * Math.max(0, lineItems.columns.length - 1);
         assert.ok(
@@ -111,7 +117,13 @@ test('every latest wrapped plugin satisfies minFloVersion >= 3.2.0 and thermal c
         );
 
         const taxSummary = profile.layout?.taxSummary;
-        if (taxSummary) {
+        if (taxSummary !== undefined) {
+          assert.ok(
+            taxSummary
+              && Number.isInteger(taxSummary.labelWidth) && taxSummary.labelWidth >= 0
+              && Number.isInteger(taxSummary.amountWidth) && taxSummary.amountWidth >= 0,
+            `${file}: ${tpl.id}@${profile.columns} taxSummary widths must be non-negative integers`,
+          );
           assert.ok(
             taxSummary.labelWidth + taxSummary.amountWidth + 1 <= profile.columns,
             `${file}: ${tpl.id}@${profile.columns} taxSummary overflow`,
@@ -147,7 +159,16 @@ test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVers
     label: 'VAT',
     registration: 'TAX ID',
   });
-  assert.equal(samplePack.minFloVersion, '3.2.0');
+  assert.equal(samplePack.minFloVersion, EXPECTED_MIN_WRAPPED_FLO_VERSION);
+
+  for (const invalidVersion of ['2.4.0', '3.2', 'invalid', '', undefined]) {
+    const wrapped = generator.makeWrapper({ ...samplePack, minFloVersion: invalidVersion }, 'Testland');
+    assert.equal(wrapped.minFloVersion, EXPECTED_MIN_WRAPPED_FLO_VERSION);
+    assert.equal(wrapped.taxPack.minFloVersion, EXPECTED_MIN_WRAPPED_FLO_VERSION);
+  }
+  const higherWrapped = generator.makeWrapper({ ...samplePack, minFloVersion: '3.5.0' }, 'Testland');
+  assert.equal(higherWrapped.minFloVersion, '3.5.0');
+  assert.equal(higherWrapped.taxPack.minFloVersion, '3.5.0');
 
   for (const simple of [false, true]) {
     const tpl = generator.template('XX', 'Testland', simple);
@@ -161,11 +182,16 @@ test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVers
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'flocafe-generator-test-'));
   try {
     generator.run({ root: tmpRoot, includeUnpublished: false });
-    for (const code of generator.UNPUBLISHED_COUNTRIES) {
+    for (const code of EXPECTED_UNPUBLISHED_COUNTRIES) {
       assert.equal(
         fs.existsSync(path.join(tmpRoot, 'tax-packs', `official-${code.toLowerCase()}`, 'v1.0.0', 'plugin.json')),
         false,
         `Unpublished country ${code} must not be generated without --include-unpublished`,
+      );
+      assert.equal(
+        fs.existsSync(path.join(tmpRoot, 'main', 'tax-packs', `${code.toLowerCase()}.json`)),
+        false,
+        `Unpublished country source ${code} must not be generated without --include-unpublished`,
       );
     }
     assert.equal(
@@ -175,7 +201,7 @@ test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVers
     );
 
     generator.run({ root: tmpRoot, includeUnpublished: true });
-    for (const code of generator.UNPUBLISHED_COUNTRIES) {
+    for (const code of EXPECTED_UNPUBLISHED_COUNTRIES) {
       const wrapperPath = path.join(tmpRoot, 'tax-packs', `official-${code.toLowerCase()}`, 'v1.0.0', 'plugin.json');
       assert.equal(fs.existsSync(wrapperPath), true, `Unpublished country ${code} should be generated with --include-unpublished`);
       const wrapper = JSON.parse(fs.readFileSync(wrapperPath, 'utf8'));

@@ -4,11 +4,11 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { MIN_WRAPPED_FLO_VERSION, compareSemver } = require('./tax-packs/prepare-release.cjs');
 
 const defaultRoot = path.resolve(__dirname, '..');
 const publishedAt = '2026-09-06';
 const expansionPublishedAt = '2026-09-23';
-const MIN_WRAPPED_FLO_VERSION = '3.2.0';
 const UNPUBLISHED_COUNTRIES = new Set(['NZ', 'DK', 'NL', 'CH', 'HK']);
 
 const countries = {
@@ -79,14 +79,9 @@ function writeJson(file, value) {
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function compareSemver(left, right) {
-  const a = String(left || '0.0.0').split('.').map(Number);
-  const b = String(right || '0.0.0').split('.').map(Number);
-  return (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]);
-}
-
 function ensureMinWrappedVersion(version) {
-  if (!version || compareSemver(version, MIN_WRAPPED_FLO_VERSION) < 0) {
+  const cmp = compareSemver(version, MIN_WRAPPED_FLO_VERSION);
+  if (cmp === null || cmp < 0) {
     return MIN_WRAPPED_FLO_VERSION;
   }
   return version;
@@ -95,7 +90,8 @@ function ensureMinWrappedVersion(version) {
 function writeSourceIfAllowed(file, value, overwrite) {
   if (!overwrite && fs.existsSync(file)) {
     const existing = readJson(file);
-    if (existing.version && compareSemver(existing.version, value.version) > 0) return;
+    const cmp = compareSemver(existing.version, value.version);
+    if (cmp !== null && cmp > 0) return;
   }
   writeJson(file, value);
 }
@@ -125,7 +121,7 @@ function basePack(code, meta) {
     currency: meta.currency,
     effectiveFrom: effectiveDate,
     publishedAt: artifactDate,
-    minFloVersion: meta.minFloVersion || MIN_WRAPPED_FLO_VERSION,
+    minFloVersion: ensureMinWrappedVersion(meta.minFloVersion),
     taxPoint: 'finalized_at',
     inclusivePricingDefault: true,
     registrationNumberLabel: meta.registration,

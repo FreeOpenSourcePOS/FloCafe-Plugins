@@ -193,6 +193,109 @@ test('rejects wrapped artifacts whose widthProfiles overflow printer columns', (
   }), /widthProfile 40 overflows \(44 > 40\)/);
 });
 
+test('rejects wrapped artifacts with missing or non-integer widthProfile numeric fields', () => {
+  const innerPack = { ...pack('official-ar', 'AR', '1.0.1'), minFloVersion: '3.2.0' };
+  const makeWrapper = (profile) => ({
+    artifactType: 'country-tax-pack-plugin',
+    version: '1.0.1',
+    minFloVersion: '3.2.0',
+    taxPack: innerPack,
+    printTemplates: [
+      {
+        id: 'ar.vat.tax-invoice.v1',
+        templatePayload: {
+          widthProfiles: [profile],
+        },
+      },
+    ],
+  });
+
+  const validLineItems = {
+    gap: 1,
+    columns: [
+      { key: 'item', width: 16 },
+      { key: 'quantity', width: 4 },
+      { key: 'rate', width: 7 },
+      { key: 'amount', width: 10 },
+    ],
+  };
+
+  const invalidCases = [
+    [
+      'missing-profile-columns',
+      { layout: { lineItems: validLineItems } },
+      /invalid columns/,
+    ],
+    [
+      'invalid-gap',
+      { columns: 40, layout: { lineItems: { ...validLineItems, gap: -1 } } },
+      /invalid lineItems\.gap/,
+    ],
+    [
+      'non-numeric-col-width',
+      {
+        columns: 40,
+        layout: {
+          lineItems: {
+            gap: 1,
+            columns: [
+              { key: 'item', width: '20px' },
+              { key: 'amount', width: 10 },
+            ],
+          },
+        },
+      },
+      /invalid width/,
+    ],
+    [
+      'missing-col-width',
+      {
+        columns: 40,
+        layout: {
+          lineItems: {
+            gap: 1,
+            columns: [
+              { key: 'item' },
+              { key: 'amount', width: 10 },
+            ],
+          },
+        },
+      },
+      /invalid width/,
+    ],
+    [
+      'invalid-tax-summary',
+      {
+        columns: 40,
+        layout: {
+          lineItems: validLineItems,
+          taxSummary: { labelWidth: '30', amountWidth: 9 },
+        },
+      },
+      /taxSummary.*invalid widths/,
+    ],
+    [
+      'overflowing-tax-summary',
+      {
+        columns: 40,
+        layout: {
+          lineItems: validLineItems,
+          taxSummary: { labelWidth: 31, amountWidth: 9 },
+        },
+      },
+      /taxSummary at 40 cols overflows \(41 > 40\)/,
+    ],
+  ];
+
+  for (const [name, profile, pattern] of invalidCases) {
+    assert.throws(() => prepare({
+      name: `wrapper-${name}`,
+      pack: innerPack,
+      artifactText: JSON.stringify(makeWrapper(profile)),
+    }), pattern, `Expected ${name} to fail validation`);
+  }
+});
+
 test('skips historical immutable versions in the same pack folder when preparing a newer tag', () => {
   const fixture = path.join(root, 'skip-historical');
   const packsDirectory = path.join(fixture, 'packs');

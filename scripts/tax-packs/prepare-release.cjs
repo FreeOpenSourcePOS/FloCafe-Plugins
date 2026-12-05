@@ -48,24 +48,55 @@ function validateWrappedArtifact(artifact, pack, filePath) {
   for (const template of artifact.printTemplates) {
     const profiles = template?.templatePayload?.widthProfiles;
     if (!Array.isArray(profiles)) continue;
+    const templateId = template?.id || 'unknown';
     for (const profile of profiles) {
-      const lineItems = profile?.layout?.lineItems;
+      if (!Number.isInteger(profile?.columns) || profile.columns <= 0) {
+        throw new Error(
+          `${filePath}: template ${templateId} widthProfile has invalid columns (${profile?.columns})`,
+        );
+      }
+      const lineItems = profile.layout?.lineItems;
       if (lineItems && Array.isArray(lineItems.columns) && lineItems.columns.length > 0) {
-        const gap = lineItems.gap ?? 0;
-        const widthSum = lineItems.columns.reduce((sum, col) => sum + (col.width ?? 0), 0)
-          + gap * Math.max(0, lineItems.columns.length - 1);
+        const gap = lineItems.gap === undefined ? 0 : lineItems.gap;
+        if (!Number.isInteger(gap) || gap < 0) {
+          throw new Error(
+            `${filePath}: template ${templateId} widthProfile ${profile.columns} has invalid lineItems.gap (${lineItems.gap})`,
+          );
+        }
+        let colWidthSum = 0;
+        for (const col of lineItems.columns) {
+          if (!Number.isInteger(col?.width) || col.width <= 0) {
+            throw new Error(
+              `${filePath}: template ${templateId} widthProfile ${profile.columns} column ${col?.key || 'unknown'} has invalid width (${col?.width})`,
+            );
+          }
+          colWidthSum += col.width;
+        }
+        const widthSum = colWidthSum + gap * Math.max(0, lineItems.columns.length - 1);
         if (widthSum > profile.columns) {
           throw new Error(
-            `${filePath}: template ${template.id || 'unknown'} widthProfile ${profile.columns} overflows (${widthSum} > ${profile.columns})`,
+            `${filePath}: template ${templateId} widthProfile ${profile.columns} overflows (${widthSum} > ${profile.columns})`,
           );
         }
       }
-      const taxSummary = profile?.layout?.taxSummary;
-      if (taxSummary && typeof taxSummary.labelWidth === 'number' && typeof taxSummary.amountWidth === 'number') {
+      const taxSummary = profile.layout?.taxSummary;
+      if (taxSummary !== undefined) {
+        if (
+          !taxSummary
+          || typeof taxSummary !== 'object'
+          || !Number.isInteger(taxSummary.labelWidth)
+          || taxSummary.labelWidth < 0
+          || !Number.isInteger(taxSummary.amountWidth)
+          || taxSummary.amountWidth < 0
+        ) {
+          throw new Error(
+            `${filePath}: template ${templateId} taxSummary at ${profile.columns} cols has invalid widths`,
+          );
+        }
         const summarySum = taxSummary.labelWidth + taxSummary.amountWidth + 1;
         if (summarySum > profile.columns) {
           throw new Error(
-            `${filePath}: template ${template.id || 'unknown'} taxSummary at ${profile.columns} cols overflows (${summarySum} > ${profile.columns})`,
+            `${filePath}: template ${templateId} taxSummary at ${profile.columns} cols overflows (${summarySum} > ${profile.columns})`,
           );
         }
       }

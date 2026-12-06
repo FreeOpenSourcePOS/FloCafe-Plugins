@@ -84,11 +84,11 @@
   "taxRounding": {
     "scope": "document",
     "method": "half_up",
-    "decimalPlaces": 2,
+    "decimalPlaces": 0,
     "remainderAllocation": "largest_remainder"
   },
   "payableRounding": {
-    "increment": "0.01",
+    "increment": "1",
     "method": "half_up"
   }
 }

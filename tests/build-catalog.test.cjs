@@ -1,8 +1,14 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { test } = require('node:test');
 const { buildCatalog, selectCatalogReleaseTag } = require('../scripts/tax-packs/build-catalog.cjs');
+
+const repoRoot = path.resolve(__dirname, '..');
 
 function entry(id, country, version = '1.0.0') {
   const tag = `tax-pack-${id}-v${version}`;
@@ -77,4 +83,67 @@ test('selectCatalogReleaseTag fails when no active published release matches the
     () => selectCatalogReleaseTag([{ id: 1, tag_name: 'tax-pack-official-id-v1.0.0', draft: false, prerelease: false, published_at: '2026-11-29T00:00:00Z' }], catalog),
     /No published active tax-pack release/,
   );
+});
+
+test('fetch-published-catalog.sh ignores prereleases so they never leak into the live catalog', () => {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'flocafe-fetch-catalog-test-'));
+  try {
+    const binDir = path.join(scratch, 'bin');
+    const workDir = path.join(scratch, 'work');
+    const downloadedLog = path.join(scratch, 'downloaded.log');
+    fs.mkdirSync(binDir, { recursive: true });
+
+    const releases = [
+      { id: 1, tag_name: 'tax-pack-official-br-v1.0.0', draft: false, prerelease: false, published_at: '2026-11-29T10:00:00Z' },
+      { id: 2, tag_name: 'tax-pack-official-br-v1.0.1', draft: false, prerelease: true, published_at: '2026-12-06T10:00:00Z' },
+      { id: 3, tag_name: 'tax-pack-official-id-v1.0.1', draft: false, prerelease: false, published_at: '2026-11-29T12:00:00Z' },
+    ];
+    const releasesFile = path.join(scratch, 'releases.json');
+    fs.writeFileSync(releasesFile, `${JSON.stringify(releases, null, 2)}\n`);
+
+    const catalogByTag = {
+      'tax-pack-official-br-v1.0.0': { schemaVersion: 1, packs: [entry('official-br', 'BR', '1.0.0')] },
+      'tax-pack-official-br-v1.0.1': { schemaVersion: 1, packs: [entry('official-br', 'BR', '1.0.1')] },
+      'tax-pack-official-id-v1.0.1': { schemaVersion: 1, packs: [entry('official-id', 'ID', '1.0.1')] },
+    };
+    const catalogsFile = path.join(scratch, 'catalogs.json');
+    fs.writeFileSync(catalogsFile, JSON.stringify(catalogByTag));
+
+    const stubGh = path.join(binDir, 'gh');
+    fs.writeFileSync(
+      stubGh,
+      `#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == "api" ]]; then
+  jq -r "$5" ${JSON.stringify(releasesFile)}
+elif [[ "$1" == "release" && "$2" == "download" ]]; then
+  tag="$3"
+  out="$9"
+  printf '%s\\n' "$tag" >> ${JSON.stringify(downloadedLog)}
+  jq -c --arg tag "$tag" '.[$tag]' ${JSON.stringify(catalogsFile)} > "$out"
+else
+  exit 1
+fi
+`,
+      { mode: 0o755 },
+    );
+
+    execFileSync(
+      'bash',
+      [path.join(repoRoot, 'scripts/tax-packs/fetch-published-catalog.sh'), 'FreeOpenSourcePOS/FloCafe-Plugins', workDir],
+      { env: { ...process.env, PATH: `${binDir}:${process.env.PATH}` } },
+    );
+
+    const downloadedTags = fs.readFileSync(downloadedLog, 'utf8').trim().split('\n').sort();
+    assert.deepEqual(downloadedTags, [
+      'tax-pack-official-br-v1.0.0',
+      'tax-pack-official-id-v1.0.1',
+    ]);
+
+    const built = JSON.parse(fs.readFileSync(path.join(workDir, 'catalog.json'), 'utf8'));
+    assert.deepEqual(ids(built), ['official-br@1.0.0', 'official-id@1.0.1']);
+    assert.equal(selectCatalogReleaseTag(releases, built), 'tax-pack-official-id-v1.0.1');
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
 });

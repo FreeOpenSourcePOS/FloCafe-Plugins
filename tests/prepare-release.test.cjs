@@ -422,3 +422,18 @@ test('a new version replaces its previous catalog entry and preserves other coun
   assert.equal(result.catalog.packs.find(({ id }) => id === 'official-india').version, '1.0.1');
   assert.deepEqual(result.catalog.packs.find(({ id }) => id === singapore.id), singapore);
 });
+
+test('a community pack does not supersede sibling community packs for the same country even if publisher is FreeOpenSourcePOS', () => {
+  const sibling = catalogEntry('community-singapore-alt', 'SG', 'FloCafe Community');
+  const result = prepare({
+    name: 'community-preserves-sibling',
+    pack: pack('community-singapore', 'SG', '1.0.0', 'FreeOpenSourcePOS'),
+    existingPacks: [sibling],
+  });
+
+  assert.deepEqual(result.catalog.packs.map(({ id }) => id), [
+    'community-singapore',
+    'community-singapore-alt',
+  ]);
+  assert.deepEqual(result.catalog.packs.find(({ id }) => id === sibling.id), sibling);
+});

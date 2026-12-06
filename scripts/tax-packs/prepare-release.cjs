@@ -233,6 +233,7 @@ function prepareRelease({
   const previousEntries = existingCatalog.packs.filter((candidate) => (
     candidate.id !== pack.id
     && !(pack.publisher === 'FreeOpenSourcePOS'
+      && !pack.id.startsWith('community-')
       && candidate.id.startsWith('community-')
       && candidate.country === pack.country)
   ));

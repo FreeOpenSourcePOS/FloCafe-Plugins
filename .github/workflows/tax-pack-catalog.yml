@@ -4,7 +4,7 @@ name: Refresh Tax Pack Catalog
 # published, rebuild from all published releases and replace the live catalog.
 on:
   release:
-    types: [published, unpublished, deleted]
+    types: [published, unpublished, released, prereleased, deleted]
   workflow_dispatch:
 
 permissions:

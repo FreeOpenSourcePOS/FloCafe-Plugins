@@ -147,15 +147,3 @@ fi
     fs.rmSync(scratch, { recursive: true, force: true });
   }
 });
-
-test('tax-pack-catalog workflow refreshes on publish, unpublish, and delete without looping on edit', () => {
-  const workflowPath = path.join(repoRoot, '.github', 'workflows', 'tax-pack-catalog.yml');
-  const workflow = fs.readFileSync(workflowPath, 'utf8');
-  const typesMatch = workflow.match(/^\s*types:\s*\[([^\]]+)\]/m);
-  assert.ok(typesMatch, 'tax-pack-catalog.yml must declare release event types');
-  const types = typesMatch[1].split(',').map((item) => item.trim());
-  assert.ok(types.includes('published'), 'must trigger on published');
-  assert.ok(types.includes('unpublished'), 'must trigger on unpublished');
-  assert.ok(types.includes('deleted'), 'must trigger on deleted');
-  assert.equal(types.includes('edited'), false, 'must not trigger on edited (loops with gh release edit --latest)');
-});

@@ -1,7 +1,8 @@
 name: Refresh Tax Pack Catalog
 
-# Drafts are signed with the catalog as it was at tag time. After any release is
-# published, rebuild from all published releases and replace the live catalog.
+# Drafts are signed with the catalog as it was at tag time. When a release is
+# published, unpublished, released, prereleased, or deleted, rebuild from all
+# published non-prerelease releases and replace the live catalog.
 on:
   release:
     types: [published, unpublished, released, prereleased, deleted]

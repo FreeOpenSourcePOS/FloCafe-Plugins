@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # usage: fetch-published-catalog.sh <owner/repo> <work-dir>
-# Writes <work-dir>/catalog.json. Fails if any published release cannot be read.
+# Writes <work-dir>/catalog.json from published non-prerelease releases. Fails if any cannot be read.
 set -euo pipefail
 repo="$1"
 work="$2"

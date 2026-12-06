@@ -14,6 +14,10 @@ const generator = require('../scripts/generate-official-wrappers.cjs');
 
 const EXPECTED_MIN_WRAPPED_FLO_VERSION = '3.2.0';
 const EXPECTED_UNPUBLISHED_COUNTRIES = ['NZ', 'DK', 'NL', 'CH', 'HK'];
+const ISO4217_ZERO_DECIMAL_CURRENCIES = new Set([
+  'BIF', 'CLP', 'DJF', 'GNF', 'ISK', 'JPY', 'KMF', 'KRW',
+  'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF',
+]);
 
 const repoRoot = path.resolve(__dirname, '..');
 const taxPacksDir = path.join(repoRoot, 'tax-packs');
@@ -151,6 +155,25 @@ test('main/tax-packs source files stay in sync with every latest official wrappe
   }
 });
 
+test('latest official packs for ISO 4217 zero-decimal currencies use whole-unit rounding', () => {
+  for (const { packId, latestVersion } of listPackVersions()) {
+    const file = path.join(taxPacksDir, packId, `v${latestVersion}`, 'plugin.json');
+    const artifact = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const pack = artifact.taxPack;
+    if (!ISO4217_ZERO_DECIMAL_CURRENCIES.has(pack.currency)) continue;
+    assert.equal(
+      pack.taxRounding?.decimalPlaces,
+      0,
+      `${file}: zero-decimal currency ${pack.currency} must use taxRounding.decimalPlaces=0`,
+    );
+    assert.equal(
+      pack.payableRounding?.increment,
+      '1',
+      `${file}: zero-decimal currency ${pack.currency} must use payableRounding.increment="1"`,
+    );
+  }
+});
+
 test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVersion=3.2.0, and gates unpublished countries', () => {
   const samplePack = generator.basePack('XX', {
     name: 'Testland',
@@ -187,14 +210,27 @@ test('generate-official-wrappers defaults to exactProfileWidths=true, minFloVers
   try {
     const immutableWrapperPath = path.join(tmpRoot, 'tax-packs', 'official-au', 'v1.0.0', 'plugin.json');
     const newerSourcePath = path.join(tmpRoot, 'main', 'tax-packs', 'au.json');
+    const sameVersionWrapperPath = path.join(tmpRoot, 'tax-packs', 'official-de', 'v1.0.0', 'plugin.json');
+    const sameVersionSourcePath = path.join(tmpRoot, 'main', 'tax-packs', 'de.json');
     fs.mkdirSync(path.dirname(immutableWrapperPath), { recursive: true });
     fs.mkdirSync(path.dirname(newerSourcePath), { recursive: true });
+    fs.mkdirSync(path.dirname(sameVersionWrapperPath), { recursive: true });
     fs.writeFileSync(immutableWrapperPath, '{"sentinel":true}\n');
     fs.writeFileSync(newerSourcePath, '{"version":"1.0.1","sentinel":true}\n');
+    fs.writeFileSync(sameVersionWrapperPath, '{"version":"1.0.0","sentinel":true}\n');
+    fs.writeFileSync(sameVersionSourcePath, '{"version":"1.0.0","sentinel":true}\n');
 
     generator.run({ root: tmpRoot, includeUnpublished: false });
     assert.equal(fs.readFileSync(immutableWrapperPath, 'utf8'), '{"sentinel":true}\n');
     assert.equal(fs.readFileSync(newerSourcePath, 'utf8'), '{"version":"1.0.1","sentinel":true}\n');
+    assert.equal(fs.readFileSync(sameVersionWrapperPath, 'utf8'), '{"version":"1.0.0","sentinel":true}\n');
+    assert.equal(fs.readFileSync(sameVersionSourcePath, 'utf8'), '{"version":"1.0.0","sentinel":true}\n');
+
+    for (const code of ['cm', 'ug', 'vn']) {
+      const generatedSource = JSON.parse(fs.readFileSync(path.join(tmpRoot, 'main', 'tax-packs', `${code}.json`), 'utf8'));
+      assert.equal(generatedSource.taxRounding.decimalPlaces, 0, `${code} must default to 0 decimal places`);
+      assert.equal(generatedSource.payableRounding.increment, '1', `${code} must default to payable increment "1"`);
+    }
     for (const code of EXPECTED_UNPUBLISHED_COUNTRIES) {
       assert.equal(
         fs.existsSync(path.join(tmpRoot, 'tax-packs', `official-${code.toLowerCase()}`, 'v1.0.0', 'plugin.json')),

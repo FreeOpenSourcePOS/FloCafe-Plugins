@@ -91,7 +91,7 @@ function writeSourceIfAllowed(file, value) {
   if (fs.existsSync(file)) {
     const existing = readJson(file);
     const cmp = compareSemver(existing.version, value.version);
-    if (cmp !== null && cmp > 0) return;
+    if (cmp !== null && cmp >= 0) return;
   }
   writeJson(file, value);
 }
@@ -147,6 +147,11 @@ function customizePack(pack) {
       pack.rules[0].label = 'GST (dine-in, hot takeaway, and other taxable food/beverages)';
       addCategory(pack, 'gst_free_food', 'Qualifying GST-free food sold for off-premises consumption', ['gst-free']);
       pack.rules.push(rule('gst-free', 'GST-free qualifying food', '0', ['gst_free_food']));
+      break;
+    case 'CM':
+    case 'UG':
+      pack.taxRounding.decimalPlaces = 0;
+      pack.payableRounding.increment = '1';
       break;
     case 'DE':
       pack.rules[0].label = 'VAT (restaurant and catering food, excluding beverages)';

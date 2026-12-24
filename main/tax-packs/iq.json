@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "official-iq",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "IQ",
+  "jurisdiction": "*",
+  "currency": "IQD",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.13.14",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "الرقم الضريبي",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant outside the deluxe and first-class sales tax (no tax)",
+      "ruleIds": []
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": []
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": []
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": []
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": []
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": []
+    },
+    {
+      "id": "classified_restaurant",
+      "label": "Deluxe or first-class restaurant or hotel (sales tax 10%)",
+      "ruleIds": [
+        "sales-tax"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No sales tax to collect (confirmed status)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "sales-tax",
+      "label": "ضريبة المبيعات",
+      "type": "percent",
+      "categoryIds": [
+        "classified_restaurant"
+      ],
+      "rate": "10"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  }
+}

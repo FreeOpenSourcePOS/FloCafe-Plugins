@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "official-ng",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "NG",
+  "jurisdiction": "*",
+  "currency": "NGN",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "TIN",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant supply (VAT 7.5%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "lagos_restaurant",
+      "label": "Lagos restaurant supply (VAT 7.5% + consumption tax 5%)",
+      "ruleIds": [
+        "standard",
+        "lagos-consumption"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No VAT to collect (small company or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified",
+        "lagos_restaurant"
+      ],
+      "rate": "7.5"
+    },
+    {
+      "id": "lagos-consumption",
+      "label": "Consumption tax",
+      "type": "percent",
+      "categoryIds": [
+        "lagos_restaurant"
+      ],
+      "rate": "5"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

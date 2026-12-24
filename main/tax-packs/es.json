@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "official-es",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "ES",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIF",
+  "registrationNumberFormat": {
+    "pattern": "^(?:ES)?[A-Z0-9]\\d{7}[A-Z0-9]$",
+    "description": "NIF format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant and catering services, drinks included (IVA 10%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "iva_general",
+      "label": "Takeaway alcohol and sweetened soft drinks, other goods (IVA 21%)",
+      "ruleIds": [
+        "iva-general"
+      ]
+    },
+    {
+      "id": "iva_basic_food",
+      "label": "Listed basic food sold as goods, such as bread and milk (IVA 4%)",
+      "ruleIds": [
+        "iva-super-reduced"
+      ]
+    },
+    {
+      "id": "canarias",
+      "label": "Canary Islands restaurant supply (IGIC 7%)",
+      "ruleIds": [
+        "igic"
+      ]
+    },
+    {
+      "id": "ipsi_1",
+      "label": "Ceuta or Melilla at IPSI 1% (check the city ordinance)",
+      "ruleIds": [
+        "ipsi-1"
+      ]
+    },
+    {
+      "id": "ipsi_2",
+      "label": "Ceuta or Melilla at IPSI 2% (check the city ordinance)",
+      "ruleIds": [
+        "ipsi-2"
+      ]
+    },
+    {
+      "id": "ipsi_4",
+      "label": "Ceuta or Melilla at IPSI 4% (check the city ordinance)",
+      "ruleIds": [
+        "ipsi-4"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No IVA, IGIC or IPSI to collect (confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "10"
+    },
+    {
+      "id": "iva-general",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "iva_general"
+      ],
+      "rate": "21"
+    },
+    {
+      "id": "iva-super-reduced",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "iva_basic_food"
+      ],
+      "rate": "4"
+    },
+    {
+      "id": "igic",
+      "label": "IGIC",
+      "type": "percent",
+      "categoryIds": [
+        "canarias"
+      ],
+      "rate": "7"
+    },
+    {
+      "id": "ipsi-1",
+      "label": "IPSI",
+      "type": "percent",
+      "categoryIds": [
+        "ipsi_1"
+      ],
+      "rate": "1"
+    },
+    {
+      "id": "ipsi-2",
+      "label": "IPSI",
+      "type": "percent",
+      "categoryIds": [
+        "ipsi_2"
+      ],
+      "rate": "2"
+    },
+    {
+      "id": "ipsi-4",
+      "label": "IPSI",
+      "type": "percent",
+      "categoryIds": [
+        "ipsi_4"
+      ],
+      "rate": "4"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

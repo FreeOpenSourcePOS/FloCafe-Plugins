@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "official-cn",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "CN",
+  "jurisdiction": "*",
+  "currency": "CNY",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.13.14",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "纳税人识别号",
+  "registrationNumberFormat": {
+    "pattern": "^[0-9A-Z]{15,20}$",
+    "description": "纳税人识别号 format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Catering by a general taxpayer, including own-made takeaway (6%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "small_scale",
+      "label": "Small-scale taxpayer (1% until 31 December 2027)",
+      "ruleIds": [
+        "vat-small-scale"
+      ]
+    },
+    {
+      "id": "resold_goods",
+      "label": "Resold packaged goods taxed at 13%, general taxpayer",
+      "ruleIds": [
+        "vat-goods"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No VAT to collect (below the monthly threshold or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "增值税",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "6"
+    },
+    {
+      "id": "vat-small-scale",
+      "label": "增值税",
+      "type": "percent",
+      "categoryIds": [
+        "small_scale"
+      ],
+      "rate": "1"
+    },
+    {
+      "id": "vat-goods",
+      "label": "增值税",
+      "type": "percent",
+      "categoryIds": [
+        "resold_goods"
+      ],
+      "rate": "13"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

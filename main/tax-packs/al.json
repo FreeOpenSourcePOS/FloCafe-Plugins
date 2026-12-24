@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "official-al",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "AL",
+  "jurisdiction": "*",
+  "currency": "ALL",
+  "effectiveFrom": "2026-12-24",
+  "effectiveTo": "2026-12-31",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIPT",
+  "registrationNumberFormat": {
+    "pattern": "^[A-Z]\\d{8}[A-Z]$",
+    "description": "NIPT format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant supply until 31 December 2026 (TVSH 20%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "standard_2027",
+      "label": "Restaurant supply from 1 January 2027 (TVSH 21%)",
+      "ruleIds": [
+        "tvsh-2027"
+      ]
+    },
+    {
+      "id": "agritourism_food",
+      "label": "Certified agritourism food, excluding drinks (TVSH 6%)",
+      "ruleIds": [
+        "tvsh-agritourism"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No TVSH to collect (confirmed exemption or unregistered seller)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "TVSH",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "20"
+    },
+    {
+      "id": "tvsh-2027",
+      "label": "TVSH",
+      "type": "percent",
+      "categoryIds": [
+        "standard_2027"
+      ],
+      "rate": "21"
+    },
+    {
+      "id": "tvsh-agritourism",
+      "label": "TVSH",
+      "type": "percent",
+      "categoryIds": [
+        "agritourism_food"
+      ],
+      "rate": "6"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  }
+}

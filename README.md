@@ -11,7 +11,7 @@ Availability depends on the FloCafe version and the scope of each pack.
 | Country | Version |
 | --- | --- |
 | [Afghanistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-af-v1.0.0) | 1.0.0 |
-| [Albania](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-al-v1.0.0) | 1.0.0 |
+| [Albania](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-al-v1.0.1) | 1.0.1 |
 | [Algeria](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-dz-v1.0.0) | 1.0.0 |
 | [Angola](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ao-v1.0.0) | 1.0.0 |
 | [Argentina](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ar-v1.0.0) | 1.0.0 |
@@ -57,7 +57,7 @@ Availability depends on the FloCafe version and the scope of each pack.
 | [United Kingdom](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gb-v1.0.0) | 1.0.0 |
 | [United States](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-us-v1.0.0) | 1.0.0 |
 | [Uzbekistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-uz-v1.0.0) | 1.0.0 |
-| [Vietnam](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-vn-v1.0.0) | 1.0.0 |
+| [Vietnam](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-vn-v1.0.1) | 1.0.1 |
 | [Yemen](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ye-v1.0.0) | 1.0.0 |
 
 Brazil requires FloCafe 3.14.12 or newer and includes Brazilian Portuguese
@@ -65,8 +65,8 @@ receipts and [opt-in 2026 IBS/CBS calculations](docs/brazil-restaurant-tax.md).
 The United States pack uses merchant-configured state and local rates.
 
 The Canada pack starts at GST 5%. Merchants in other provinces must assign their
-province's tax category before selling. The Vietnam and Albania rates change on
-1 January 2027. See the [December 2026 restaurant tax research](docs/restaurant-tax-research-2026-12-24.md)
+province's tax category before selling. Version 1.0.1 of the Vietnam and
+Albania packs carries the rates that apply from 1 January 2027. See the [December 2026 restaurant tax research](docs/restaurant-tax-research-2026-12-24.md)
 for categories, sources and open questions in the 21 packs released that month.
 
 The India wrapper includes two print templates:

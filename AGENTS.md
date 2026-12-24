@@ -17,8 +17,8 @@ and capability plugins.
 
 ## Current Compatibility
 
-- `official-india@1.0.5` is a wrapped `country-tax-pack-plugin` artifact.
-- `official-india@1.0.5` requires the FloCafe wrapper-loader path and supports
+- `official-india@1.0.6` is a wrapped `country-tax-pack-plugin` artifact.
+- `official-india@1.0.6` requires the FloCafe wrapper-loader path and supports
   printable column profiles.
 - Older released FloCafe builds that only parse plain `CountryPack` JSON may fail to install India from the latest catalog.
 

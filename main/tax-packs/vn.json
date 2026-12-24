@@ -3,13 +3,12 @@
   "id": "official-vn",
   "publisher": "FreeOpenSourcePOS",
   "sourceType": "official",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "country": "VN",
   "jurisdiction": "*",
   "currency": "VND",
-  "effectiveFrom": "2025-07-01",
-  "effectiveTo": "2026-12-31",
-  "publishedAt": "2026-12-24",
+  "effectiveFrom": "2027-01-01",
+  "publishedAt": "2027-01-01",
   "minFloVersion": "3.12.22",
   "taxPoint": "finalized_at",
   "inclusivePricingDefault": true,
@@ -21,7 +20,7 @@
   "categories": [
     {
       "id": "standard",
-      "label": "Eligible food and restaurant supply until 31 December 2026 (VAT 8%)",
+      "label": "Restaurant supply (VAT 10%)",
       "ruleIds": [
         "standard"
       ]
@@ -70,7 +69,7 @@
     },
     {
       "id": "standard_2027",
-      "label": "Restaurant supply from 1 January 2027 (VAT 10%)",
+      "label": "Restaurant supply, same as standard (VAT 10%)",
       "ruleIds": [
         "vat-standard"
       ]
@@ -102,7 +101,7 @@
         "addon",
         "unclassified"
       ],
-      "rate": "8"
+      "rate": "10"
     },
     {
       "id": "vat-standard",

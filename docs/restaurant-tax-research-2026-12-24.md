@@ -54,10 +54,24 @@ classification.
 ## Rate changes on 1 January 2027
 
 - **Vietnam**: the temporary 8% rate ends on 31 December 2026 and the 10% rate
-  applies again. No extension had been found on the review date.
-- **Albania**: Law 126/2026 raises the standard rate from 20% to 21%.
-- Both packs include a `standard_2027` category. Until version 1.0.1 is
-  installed, move products and charges to it on 1 January 2027.
+  applies again. No extension had been found on 24 December 2026.
+  [Rates from 1 January 2027](https://thuvienphapluat.vn/phap-luat/thue-gtgt-nam-2027-la-8-hay-10-con-duoc-giam-2-thue-gtgt-theo-nghi-quyet-204-tu-2027-khong-306072.html)
+- **Albania**: Law 126/2026 (Official Gazette No. 274) raises the standard rate
+  from 20% to 21%. Certified agritourism food stays at 6%, excluding drinks. The
+  increase from 6% to 10% covers other accommodation, which the pack does not
+  model. The law text itself could not be read; this rests on
+  [Fiscal Solutions](https://www.fiscal-requirements.com/news/6416-albania-introduces-new-vat-rates-and-lowers-the-vat-registration-threshold-from-january-2027)
+  and [ALProfit Consult](https://alprofitconsult.al/en/taxes/tvsh/reduced-rates/).
+- The new 6% rate for basic foods in Albania is described for goods. No source
+  extends it to restaurant meals. A venue that also sells groceries needs advice.
+- Version 1.0.1 of both packs applies the new rates to every default category.
+  Publish it on 1 January 2027, not earlier: FloCafe applies a version as soon as
+  it is activated and does not wait for `effectiveFrom`.
+- Publishing does not change shops already using 1.0.0. The owner must install
+  the update in the tax settings. New setups get 1.0.1 directly.
+- Until 1.0.1 is installed, move products and charges to `standard_2027` on
+  1 January 2027. The category stays in 1.0.1 with the same rate as `standard`,
+  so products moved to it need no further change.
 
 ## Canada
 

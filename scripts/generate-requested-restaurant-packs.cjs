@@ -3,12 +3,13 @@
 'use strict';
 
 // Builds the December 2026 restaurant packs: 18 new countries plus the first
-// releases of Australia, Vietnam and Switzerland. Existing files are never
-// overwritten, because a tagged artifact is immutable. Sources and limits:
+// releases of Australia, Vietnam and Switzerland, and their later versions.
+// Existing artifacts are never overwritten, because a tagged one is immutable. Sources and limits:
 // docs/restaurant-tax-research-2026-12-24.md
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { compareSemver } = require('./tax-packs/prepare-release.cjs');
 
 const PUBLISHED_AT = '2026-12-24';
 const PAPER_COLUMNS = [32, 36, 40, 42, 44, 48];
@@ -203,8 +204,36 @@ const countries = {
 
 const INCLUDED = { en: 'Tax included', es: 'Impuestos incluidos', pt: 'IVA incluído', fr: 'Taxes comprises', de: 'inkl. MWST', it: 'IVA inclusa', sq: 'TVSH e përfshirë', vi: 'Đã gồm thuế GTGT', ar: 'شامل الضريبة', fa: 'شامل مالیات', zh: '含税', hy: 'Ներառյալ ԱԱՀ', am: 'ግብርን ጨምሮ' };
 
-function buildPack(code) {
-  const meta = countries[code];
+// Later versions, as changes to the 1.0.0 definition above. Keep every category
+// and rule id: FloCafe refuses to update to a version that drops one.
+const updates = {
+  AL: [{
+    version: '1.0.1', publishedAt: '2027-01-01', effectiveFrom: '2027-01-01', effectiveTo: undefined,
+    standard: 'Restaurant supply (TVSH 21%)',
+    r: [['standard', 'TVSH', '21'], ['tvsh-2027', 'TVSH', '21'], ['tvsh-agritourism', 'TVSH', '6']],
+    c: [['standard_2027', 'Restaurant supply, same as standard (TVSH 21%)', ['tvsh-2027']], ['agritourism_food', 'Certified agritourism food, excluding drinks (TVSH 6%)', ['tvsh-agritourism']]],
+  }],
+  VN: [{
+    version: '1.0.1', publishedAt: '2027-01-01', effectiveFrom: '2027-01-01', effectiveTo: undefined,
+    standard: 'Restaurant supply (VAT 10%)',
+    r: [['standard', 'Thuế GTGT', '10'], ['vat-standard', 'Thuế GTGT', '10']],
+    c: [['excise_goods', 'Alcohol and other excise goods (VAT 10%)', ['vat-standard']], ['standard_2027', 'Restaurant supply, same as standard (VAT 10%)', ['vat-standard']]],
+  }],
+};
+
+function versionsOf(code) {
+  return ['1.0.0', ...(updates[code] || []).map((update) => update.version)];
+}
+
+function definition(code, version) {
+  if (version === '1.0.0') return countries[code];
+  const update = (updates[code] || []).find((candidate) => candidate.version === version);
+  if (!update) throw new Error(`No ${code} pack version ${version}`);
+  return { ...countries[code], ...update };
+}
+
+function buildPack(code, version = '1.0.0') {
+  const meta = definition(code, version);
   const standardRules = meta.standardRules || ['standard'];
   const charge = (id, label) => {
     const override = meta.charges?.[id];
@@ -225,13 +254,13 @@ function buildPack(code) {
     id: `official-${code.toLowerCase()}`,
     publisher: 'FreeOpenSourcePOS',
     sourceType: 'official',
-    version: '1.0.0',
+    version,
     country: code,
     jurisdiction: '*',
     currency: meta.currency,
     effectiveFrom: meta.effectiveFrom || PUBLISHED_AT,
     ...(meta.effectiveTo ? { effectiveTo: meta.effectiveTo } : {}),
-    publishedAt: PUBLISHED_AT,
+    publishedAt: meta.publishedAt || PUBLISHED_AT,
     minFloVersion: meta.minFlo,
     taxPoint: 'finalized_at',
     inclusivePricingDefault: !meta.exclusive,
@@ -306,8 +335,8 @@ function buildTemplate(code, spec, simple) {
   };
 }
 
-function buildWrapper(code) {
-  const pack = buildPack(code);
+function buildWrapper(code, version = '1.0.0') {
+  const pack = buildPack(code, version);
   return {
     schemaVersion: 1,
     artifactType: 'country-tax-pack-plugin',
@@ -326,17 +355,22 @@ function buildWrapper(code) {
 
 function run(root = path.resolve(__dirname, '..')) {
   const write = (file, value) => {
-    if (fs.existsSync(file)) return;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
   };
   for (const code of Object.keys(countries)) {
-    const wrapper = buildWrapper(code);
-    write(path.join(root, 'main', 'tax-packs', `${code.toLowerCase()}.json`), wrapper.taxPack);
-    write(path.join(root, 'tax-packs', wrapper.taxPack.id, `v${wrapper.version}`, 'plugin.json'), wrapper);
+    for (const version of versionsOf(code)) {
+      const wrapper = buildWrapper(code, version);
+      const artifact = path.join(root, 'tax-packs', wrapper.taxPack.id, `v${version}`, 'plugin.json');
+      if (!fs.existsSync(artifact)) write(artifact, wrapper);
+      // The source pack follows the newest version and never moves backwards.
+      const source = path.join(root, 'main', 'tax-packs', `${code.toLowerCase()}.json`);
+      const current = fs.existsSync(source) ? JSON.parse(fs.readFileSync(source, 'utf8')).version : null;
+      if (current === null || compareSemver(version, current) > 0) write(source, wrapper.taxPack);
+    }
   }
 }
 
 if (require.main === module) run();
 
-module.exports = { countries, buildPack, buildWrapper, run };
+module.exports = { countries, updates, versionsOf, buildPack, buildWrapper, run };

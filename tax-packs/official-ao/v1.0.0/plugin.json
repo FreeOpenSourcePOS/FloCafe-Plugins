@@ -1,0 +1,1983 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "country-tax-pack-plugin",
+  "id": "tax-pack-official-ao",
+  "displayName": "Angola Official Tax Pack",
+  "publisher": "FreeOpenSourcePOS",
+  "version": "1.0.0",
+  "country": "AO",
+  "jurisdiction": "*",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPack": {
+    "schemaVersion": 1,
+    "id": "official-ao",
+    "publisher": "FreeOpenSourcePOS",
+    "sourceType": "official",
+    "version": "1.0.0",
+    "country": "AO",
+    "jurisdiction": "*",
+    "currency": "AOA",
+    "effectiveFrom": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "minFloVersion": "3.12.22",
+    "taxPoint": "finalized_at",
+    "inclusivePricingDefault": true,
+    "registrationNumberLabel": "NIF",
+    "categories": [
+      {
+        "id": "standard",
+        "label": "General regime restaurant supply (IVA 14%)",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "packaging",
+        "label": "Packaging",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "delivery",
+        "label": "Delivery",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "service_charge",
+        "label": "Service charge",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "addon",
+        "label": "Addon",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "unclassified",
+        "label": "Unclassified",
+        "ruleIds": [
+          "standard"
+        ]
+      },
+      {
+        "id": "restaurant_reduced",
+        "label": "Hotel or restaurant meeting all Article 19 conditions (IVA 7%)",
+        "ruleIds": [
+          "iva-restaurant"
+        ]
+      },
+      {
+        "id": "simplified_regime",
+        "label": "Simplified regime seller (IVA 7%)",
+        "ruleIds": [
+          "iva-simplified"
+        ]
+      },
+      {
+        "id": "basic_food",
+        "label": "Listed basic food sold as goods (IVA 5%)",
+        "ruleIds": [
+          "iva-basic-food"
+        ]
+      },
+      {
+        "id": "cabinda",
+        "label": "Eligible supply in Cabinda (IVA 1%)",
+        "ruleIds": [
+          "iva-cabinda"
+        ]
+      },
+      {
+        "id": "no_tax",
+        "label": "No IVA to collect (exclusion regime or confirmed exemption)",
+        "ruleIds": []
+      }
+    ],
+    "defaultCategories": {
+      "product": "standard",
+      "packaging": "packaging",
+      "delivery": "delivery",
+      "service_charge": "service_charge",
+      "addon": "addon"
+    },
+    "unclassifiedCategoryId": "unclassified",
+    "rules": [
+      {
+        "id": "standard",
+        "label": "IVA",
+        "type": "percent",
+        "categoryIds": [
+          "standard",
+          "packaging",
+          "delivery",
+          "service_charge",
+          "addon",
+          "unclassified"
+        ],
+        "rate": "14"
+      },
+      {
+        "id": "iva-restaurant",
+        "label": "IVA",
+        "type": "percent",
+        "categoryIds": [
+          "restaurant_reduced"
+        ],
+        "rate": "7"
+      },
+      {
+        "id": "iva-simplified",
+        "label": "IVA",
+        "type": "percent",
+        "categoryIds": [
+          "simplified_regime"
+        ],
+        "rate": "7"
+      },
+      {
+        "id": "iva-basic-food",
+        "label": "IVA",
+        "type": "percent",
+        "categoryIds": [
+          "basic_food"
+        ],
+        "rate": "5"
+      },
+      {
+        "id": "iva-cabinda",
+        "label": "IVA",
+        "type": "percent",
+        "categoryIds": [
+          "cabinda"
+        ],
+        "rate": "1"
+      }
+    ],
+    "taxRounding": {
+      "scope": "document",
+      "method": "half_up",
+      "decimalPlaces": 2,
+      "remainderAllocation": "largest_remainder"
+    },
+    "payableRounding": {
+      "increment": "0.01",
+      "method": "half_up"
+    }
+  },
+  "printTemplates": [
+    {
+      "id": "ao.restaurant.receipt-pt.v1",
+      "displayName": "Angola (PT) CONTA DO RESTAURANTE — Detalhado",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 16,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 20,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "CONTA DO RESTAURANTE",
+          "titleWhenTaxAbsent": "CONTA DO RESTAURANTE"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    },
+    {
+      "id": "ao.restaurant.receipt-pt-simple.v1",
+      "displayName": "Angola (PT) CONTA DO RESTAURANTE — Simples",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 26,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 28,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 32,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "CONTA DO RESTAURANTE",
+          "titleWhenTaxAbsent": "CONTA DO RESTAURANTE"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    },
+    {
+      "id": "ao.restaurant.receipt-pt-simplificado.v1",
+      "displayName": "Angola (PT) IVA - Regime Simplificado — Detalhado",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 16,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 20,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "IVA - REGIME SIMPLIFICADO",
+          "titleWhenTaxAbsent": "IVA - REGIME SIMPLIFICADO"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    },
+    {
+      "id": "ao.restaurant.receipt-pt-simplificado-simple.v1",
+      "displayName": "Angola (PT) IVA - Regime Simplificado — Simples",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 26,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 28,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 32,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "IVA - REGIME SIMPLIFICADO",
+          "titleWhenTaxAbsent": "IVA - REGIME SIMPLIFICADO"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    },
+    {
+      "id": "ao.restaurant.receipt-pt-exclusao.v1",
+      "displayName": "Angola (PT) IVA - Regime de Exclusão — Detalhado",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 16,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 20,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "rate",
+                    "label": "PREÇO",
+                    "width": 7,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "IVA - REGIME DE EXCLUSÃO",
+          "titleWhenTaxAbsent": "IVA - REGIME DE EXCLUSÃO"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    },
+    {
+      "id": "ao.restaurant.receipt-pt-exclusao-simple.v1",
+      "displayName": "Angola (PT) IVA - Regime de Exclusão — Simples",
+      "country": "AO",
+      "jurisdiction": "*",
+      "paperColumns": [
+        32,
+        36,
+        40,
+        42,
+        44,
+        48
+      ],
+      "renderer": {
+        "id": "flocafe-thermal-receipt-template",
+        "version": 1
+      },
+      "templatePayload": {
+        "format": "escpos-line-template-v1",
+        "widthProfiles": [
+          {
+            "columns": 32,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 18,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 22,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 36,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 22,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 3,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 9,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 26,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 40,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 24,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 30,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 42,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 26,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 32,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 44,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 28,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 34,
+                "amountWidth": 9
+              }
+            }
+          },
+          {
+            "columns": 48,
+            "layout": {
+              "lineItems": {
+                "gap": 1,
+                "columns": [
+                  {
+                    "key": "item",
+                    "label": "ARTIGO",
+                    "width": 32,
+                    "align": "left",
+                    "wrap": true,
+                    "maxLines": 2
+                  },
+                  {
+                    "key": "quantity",
+                    "label": "QTD",
+                    "width": 4,
+                    "align": "right"
+                  },
+                  {
+                    "key": "amount",
+                    "label": "VALOR",
+                    "width": 10,
+                    "align": "right"
+                  }
+                ],
+                "detailLines": [
+                  "addons",
+                  "specialInstructions"
+                ]
+              },
+              "taxSummary": {
+                "labelWidth": 38,
+                "amountWidth": 9
+              }
+            }
+          }
+        ],
+        "header": {
+          "businessNameTransform": "uppercase",
+          "taxTitleWhenTaxPresent": "IVA - REGIME DE EXCLUSÃO",
+          "titleWhenTaxAbsent": "IVA - REGIME DE EXCLUSÃO"
+        },
+        "fields": {
+          "taxRegistrationNumberLabel": "NIF"
+        },
+        "lineItems": {
+          "includeAddons": true,
+          "includeSpecialInstructions": true
+        },
+        "totals": {
+          "showSubtotal": true,
+          "showDiscount": true,
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
+        },
+        "footer": {
+          "useConfiguredFooterNote": true,
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Obrigado pela sua visita"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Desconto",
+          "tax": "IVA",
+          "total": "Total a pagar",
+          "serviceCharge": "Serviço",
+          "deliveryCharge": "Entrega",
+          "packagingCharge": "Embalagem",
+          "taxIncluded": "IVA incluído",
+          "footerThanks": "Obrigado pela sua visita"
+        }
+      }
+    }
+  ]
+}

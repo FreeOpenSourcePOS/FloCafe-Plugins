@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "official-mv",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "MV",
+  "jurisdiction": "*",
+  "currency": "MVR",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.5.6",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "GST TIN",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "General sector restaurant supply (GST 8%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "tourism_sector",
+      "label": "Tourism sector establishment (TGST 17%)",
+      "ruleIds": [
+        "tgst"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No GST to collect (seller not registered or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "GST",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "8"
+    },
+    {
+      "id": "tgst",
+      "label": "TGST",
+      "type": "percent",
+      "categoryIds": [
+        "tourism_sector"
+      ],
+      "rate": "17"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

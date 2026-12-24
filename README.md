@@ -10,38 +10,64 @@ Availability depends on the FloCafe version and the scope of each pack.
 
 | Country | Version |
 | --- | --- |
+| [Afghanistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-af-v1.0.0) | 1.0.0 |
+| [Albania](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-al-v1.0.0) | 1.0.0 |
 | [Algeria](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-dz-v1.0.0) | 1.0.0 |
+| [Angola](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ao-v1.0.0) | 1.0.0 |
 | [Argentina](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ar-v1.0.0) | 1.0.0 |
+| [Armenia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-am-v1.0.0) | 1.0.0 |
+| [Australia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-au-v1.0.0) | 1.0.0 |
 | [Belgium](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-be-v1.0.0) | 1.0.0 |
+| [Bolivia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-bo-v1.0.0) | 1.0.0 |
 | [Brazil](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-br-v1.0.0) | 1.0.0 |
 | [Cameroon](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-cm-v1.0.0) | 1.0.0 |
+| [Canada](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ca-v1.0.0) | 1.0.0 |
+| [China](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-cn-v1.0.0) | 1.0.0 |
 | [Colombia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-co-v1.0.0) | 1.0.0 |
+| [Costa Rica](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-cr-v1.0.0) | 1.0.0 |
 | [Egypt](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-eg-v1.0.0) | 1.0.0 |
+| [El Salvador](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sv-v1.0.0) | 1.0.0 |
+| [Ethiopia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-et-v1.0.0) | 1.0.0 |
 | [France](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-fr-v1.0.0) | 1.0.0 |
 | [Ghana](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gh-v1.0.0) | 1.0.0 |
 | [India](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-india-v1.0.5) | 1.0.5 |
 | [Indonesia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-id-v1.0.1) | 1.0.1 |
+| [Iran](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ir-v1.0.0) | 1.0.0 |
+| [Iraq](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-iq-v1.0.0) | 1.0.0 |
 | [Japan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-jp-v1.0.0) | 1.0.0 |
 | [Kenya](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ke-v1.0.0) | 1.0.0 |
+| [Maldives](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-mv-v1.0.0) | 1.0.0 |
 | [Mexico](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-mx-v1.0.0) | 1.0.0 |
 | [Morocco](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ma-v1.0.0) | 1.0.0 |
 | [Nepal](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-np-v1.0.0) | 1.0.0 |
+| [Nigeria](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ng-v1.0.0) | 1.0.0 |
 | [Pakistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-pk-v1.0.0) | 1.0.0 |
 | [Philippines](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ph-v1.0.0) | 1.0.0 |
+| [Rwanda](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-rw-v1.0.0) | 1.0.0 |
 | [Saudi Arabia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sa-v1.0.0) | 1.0.0 |
 | [Singapore](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sg-v1.0.0) | 1.0.0 |
 | [South Africa](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-za-v1.0.1) | 1.0.1 |
+| [Spain](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-es-v1.0.0) | 1.0.0 |
+| [Sudan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-sd-v1.0.0) | 1.0.0 |
+| [Switzerland](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ch-v1.0.0) | 1.0.0 |
 | [Thailand](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-thailand-v1.0.0) | 1.0.0 |
+| [Tunisia](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-tn-v1.0.0) | 1.0.0 |
 | [Turkey](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-tr-v1.0.0) | 1.0.0 |
 | [Uganda](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ug-v1.0.0) | 1.0.0 |
 | [United Kingdom](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-gb-v1.0.0) | 1.0.0 |
 | [United States](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-us-v1.0.0) | 1.0.0 |
 | [Uzbekistan](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-uz-v1.0.0) | 1.0.0 |
+| [Vietnam](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-vn-v1.0.0) | 1.0.0 |
 | [Yemen](https://github.com/FreeOpenSourcePOS/FloCafe-Plugins/releases/tag/tax-pack-official-ye-v1.0.0) | 1.0.0 |
 
 Brazil requires FloCafe 3.14.12 or newer and includes Brazilian Portuguese
 receipts and [opt-in 2026 IBS/CBS calculations](docs/brazil-restaurant-tax.md).
 The United States pack uses merchant-configured state and local rates.
+
+The Canada pack starts at GST 5%. Merchants in other provinces must assign their
+province's tax category before selling. The Vietnam and Albania rates change on
+1 January 2027. See the [December 2026 restaurant tax research](docs/restaurant-tax-research-2026-12-24.md)
+for categories, sources and open questions in the 21 packs released that month.
 
 The India wrapper includes two print templates:
 
@@ -66,10 +92,9 @@ therefore declare `minFloVersion: 3.2.0` or newer (enforced by
 
 ## Unpublished country packs
 
-Australia, Germany, Italy, and Vietnam have wrapper sources in the repository
-and are awaiting signed public releases. The September research also covers
-Canada, China, Russia, and other expansion markets. See the
-[country tax research](docs/country-tax-research-2026-09-23.md).
+Germany and Italy have wrapper sources in the repository and are awaiting signed
+public releases. The September research also covers Russia and other expansion
+markets. See the [country tax research](docs/country-tax-research-2026-09-23.md).
 
 ## Capability Plugin Direction
 

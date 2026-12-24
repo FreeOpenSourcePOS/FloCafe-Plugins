@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "official-sv",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "SV",
+  "jurisdiction": "*",
+  "currency": "USD",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIT / NRC",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant supply (IVA 13%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Tip (propina), outside the IVA base",
+      "ruleIds": []
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "taxable_service",
+      "label": "Service charge that is not a tip (IVA 13%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No IVA to collect (seller not registered or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "addon",
+        "unclassified",
+        "taxable_service"
+      ],
+      "rate": "13"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

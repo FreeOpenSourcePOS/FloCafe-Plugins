@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "official-tn",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "TN",
+  "jurisdiction": "*",
+  "currency": "TND",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.13.14",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Matricule fiscal",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant and first-category café services, excluding alcohol (TVA 7%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "alcohol",
+      "label": "Alcoholic drinks (TVA 19%)",
+      "ruleIds": [
+        "tva-general"
+      ]
+    },
+    {
+      "id": "general_rate",
+      "label": "Other cafés and other general-rate sales (TVA 19%)",
+      "ruleIds": [
+        "tva-general"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No TVA to collect (flat-rate regime or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "TVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "7"
+    },
+    {
+      "id": "tva-general",
+      "label": "TVA",
+      "type": "percent",
+      "categoryIds": [
+        "alcohol",
+        "general_rate"
+      ],
+      "rate": "19"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 3,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.001",
+    "method": "half_up"
+  }
+}

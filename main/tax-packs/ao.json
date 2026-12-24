@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "official-ao",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "AO",
+  "jurisdiction": "*",
+  "currency": "AOA",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.12.22",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIF",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "General regime restaurant supply (IVA 14%)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "restaurant_reduced",
+      "label": "Hotel or restaurant meeting all Article 19 conditions (IVA 7%)",
+      "ruleIds": [
+        "iva-restaurant"
+      ]
+    },
+    {
+      "id": "simplified_regime",
+      "label": "Simplified regime seller (IVA 7%)",
+      "ruleIds": [
+        "iva-simplified"
+      ]
+    },
+    {
+      "id": "basic_food",
+      "label": "Listed basic food sold as goods (IVA 5%)",
+      "ruleIds": [
+        "iva-basic-food"
+      ]
+    },
+    {
+      "id": "cabinda",
+      "label": "Eligible supply in Cabinda (IVA 1%)",
+      "ruleIds": [
+        "iva-cabinda"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No IVA to collect (exclusion regime or confirmed exemption)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "14"
+    },
+    {
+      "id": "iva-restaurant",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "restaurant_reduced"
+      ],
+      "rate": "7"
+    },
+    {
+      "id": "iva-simplified",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "simplified_regime"
+      ],
+      "rate": "7"
+    },
+    {
+      "id": "iva-basic-food",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "basic_food"
+      ],
+      "rate": "5"
+    },
+    {
+      "id": "iva-cabinda",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "cabinda"
+      ],
+      "rate": "1"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  }
+}

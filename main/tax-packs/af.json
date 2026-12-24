@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "official-af",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "AF",
+  "jurisdiction": "*",
+  "currency": "AFN",
+  "effectiveFrom": "2026-12-24",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.13.14",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "TIN",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Restaurant with AFN 750,000 or more per quarter (BRT 5% of receipts)",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "service_charge",
+      "label": "Service charge",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "addon",
+      "label": "Addon",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "brt_small",
+      "label": "Restaurant below AFN 750,000 per quarter (BRT 2% of receipts)",
+      "ruleIds": [
+        "brt-small"
+      ]
+    },
+    {
+      "id": "brt_luxury",
+      "label": "Luxury restaurant or hotel (BRT 10% of receipts)",
+      "ruleIds": [
+        "brt-luxury"
+      ]
+    },
+    {
+      "id": "no_tax",
+      "label": "No BRT line on the bill (confirmed status)",
+      "ruleIds": []
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "packaging",
+    "delivery": "delivery",
+    "service_charge": "service_charge",
+    "addon": "addon"
+  },
+  "unclassifiedCategoryId": "unclassified",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "BRT 5%",
+      "type": "percent",
+      "categoryIds": [
+        "standard",
+        "packaging",
+        "delivery",
+        "service_charge",
+        "addon",
+        "unclassified"
+      ],
+      "rate": "5.263158"
+    },
+    {
+      "id": "brt-small",
+      "label": "BRT 2%",
+      "type": "percent",
+      "categoryIds": [
+        "brt_small"
+      ],
+      "rate": "2.040816"
+    },
+    {
+      "id": "brt-luxury",
+      "label": "BRT 10%",
+      "type": "percent",
+      "categoryIds": [
+        "brt_luxury"
+      ],
+      "rate": "11.111111"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  }
+}

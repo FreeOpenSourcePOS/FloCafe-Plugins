@@ -7,8 +7,8 @@
   "version": "1.0.0",
   "country": "AU",
   "jurisdiction": "*",
-  "publishedAt": "2026-09-23",
-  "minFloVersion": "3.2.0",
+  "publishedAt": "2026-12-24",
+  "minFloVersion": "3.5.6",
   "taxPack": {
     "schemaVersion": 1,
     "id": "official-au",
@@ -18,16 +18,20 @@
     "country": "AU",
     "jurisdiction": "*",
     "currency": "AUD",
-    "effectiveFrom": "2026-09-23",
-    "publishedAt": "2026-09-23",
-    "minFloVersion": "3.2.0",
+    "effectiveFrom": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "minFloVersion": "3.5.6",
     "taxPoint": "finalized_at",
     "inclusivePricingDefault": true,
     "registrationNumberLabel": "ABN",
+    "registrationNumberFormat": {
+      "pattern": "^\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}$",
+      "description": "ABN format"
+    },
     "categories": [
       {
         "id": "standard",
-        "label": "Standard food and restaurant supply",
+        "label": "Dine-in, hot takeaway and other taxable food and drinks (GST 10%)",
         "ruleIds": [
           "standard"
         ]
@@ -69,10 +73,15 @@
       },
       {
         "id": "gst_free_food",
-        "label": "Qualifying GST-free food sold for off-premises consumption",
+        "label": "GST-free food sold for consumption off the premises",
         "ruleIds": [
           "gst-free"
         ]
+      },
+      {
+        "id": "no_tax",
+        "label": "No GST to collect (seller not registered for GST)",
+        "ruleIds": []
       }
     ],
     "defaultCategories": {
@@ -86,7 +95,7 @@
     "rules": [
       {
         "id": "standard",
-        "label": "GST (dine-in, hot takeaway, and other taxable food/beverages)",
+        "label": "GST",
         "type": "percent",
         "categoryIds": [
           "standard",
@@ -100,7 +109,7 @@
       },
       {
         "id": "gst-free",
-        "label": "GST-free qualifying food",
+        "label": "GST-free",
         "type": "percent",
         "categoryIds": [
           "gst_free_food"
@@ -117,16 +126,12 @@
     "payableRounding": {
       "increment": "0.01",
       "method": "half_up"
-    },
-    "registrationNumberFormat": {
-      "pattern": "^\\d{11}$",
-      "description": "ABN format"
     }
   },
   "printTemplates": [
     {
-      "id": "au.vat.tax-invoice.v1",
-      "displayName": "Australia Tax Invoice",
+      "id": "au.restaurant.receipt-en.v1",
+      "displayName": "Australia (EN) TAX INVOICE — Detailed",
       "country": "AU",
       "jurisdiction": "*",
       "paperColumns": [
@@ -403,7 +408,7 @@
           "titleWhenTaxAbsent": "INVOICE"
         },
         "fields": {
-          "taxRegistrationNumberLabel": "TAX ID"
+          "taxRegistrationNumberLabel": "ABN"
         },
         "lineItems": {
           "includeAddons": true,
@@ -412,17 +417,34 @@
         "totals": {
           "showSubtotal": true,
           "showDiscount": true,
-          "showTaxRegistrationNumber": "when_tax_present_or_enabled"
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
         },
         "footer": {
           "useConfiguredFooterNote": true,
-          "includePoweredByFloPOS": true
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Thank you for your visit"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Discount",
+          "tax": "GST",
+          "total": "Total",
+          "serviceCharge": "Service charge",
+          "deliveryCharge": "Delivery",
+          "packagingCharge": "Packaging",
+          "taxIncluded": "Tax included",
+          "footerThanks": "Thank you for your visit"
         }
       }
     },
     {
-      "id": "au.vat.tax-invoice-simple.v1",
-      "displayName": "Australia Tax Invoice Simple",
+      "id": "au.restaurant.receipt-en-simple.v1",
+      "displayName": "Australia (EN) TAX INVOICE — Simple",
       "country": "AU",
       "jurisdiction": "*",
       "paperColumns": [
@@ -675,7 +697,7 @@
           "titleWhenTaxAbsent": "INVOICE"
         },
         "fields": {
-          "taxRegistrationNumberLabel": "TAX ID"
+          "taxRegistrationNumberLabel": "ABN"
         },
         "lineItems": {
           "includeAddons": true,
@@ -684,11 +706,28 @@
         "totals": {
           "showSubtotal": true,
           "showDiscount": true,
-          "showTaxRegistrationNumber": "when_tax_present_or_enabled"
+          "showTaxRegistrationNumber": "when_tax_present_or_enabled",
+          "chargeRows": [
+            "serviceCharge",
+            "deliveryCharge",
+            "packagingCharge"
+          ]
         },
         "footer": {
           "useConfiguredFooterNote": true,
-          "includePoweredByFloPOS": true
+          "includePoweredByFloPOS": true,
+          "defaultMessage": "Thank you for your visit"
+        },
+        "labels": {
+          "subtotal": "Subtotal",
+          "discount": "Discount",
+          "tax": "GST",
+          "total": "Total",
+          "serviceCharge": "Service charge",
+          "deliveryCharge": "Delivery",
+          "packagingCharge": "Packaging",
+          "taxIncluded": "Tax included",
+          "footerThanks": "Thank you for your visit"
         }
       }
     }

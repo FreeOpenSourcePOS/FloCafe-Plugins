@@ -3,12 +3,12 @@
   "id": "official-ar",
   "publisher": "FreeOpenSourcePOS",
   "sourceType": "official",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "country": "AR",
   "jurisdiction": "*",
   "currency": "ARS",
   "effectiveFrom": "2026-09-06",
-  "publishedAt": "2026-12-05",
+  "publishedAt": "2026-12-28",
   "minFloVersion": "3.2.0",
   "taxPoint": "finalized_at",
   "inclusivePricingDefault": true,
@@ -59,6 +59,28 @@
       "ruleIds": [
         "iva"
       ]
+    },
+    {
+      "id": "reduced",
+      "label": "Reduced (IVA 10.5%)",
+      "ruleIds": [
+        "iva_10_5"
+      ]
+    },
+    {
+      "id": "elevated",
+      "label": "Elevated (IVA 27%)",
+      "ruleIds": [
+        "iva_27"
+      ]
+    },
+    {
+      "id": "exempt",
+      "label": "Exempt (Exento)",
+      "ruleIds": [
+        "iva_exempt"
+      ],
+      "defaultBehavior": "exempt"
     }
   ],
   "defaultCategories": {
@@ -83,6 +105,33 @@
         "unclassified"
       ],
       "rate": "21"
+    },
+    {
+      "id": "iva_10_5",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "reduced"
+      ],
+      "rate": "10.5"
+    },
+    {
+      "id": "iva_27",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "elevated"
+      ],
+      "rate": "27"
+    },
+    {
+      "id": "iva_exempt",
+      "label": "IVA exento",
+      "type": "percent",
+      "categoryIds": [
+        "exempt"
+      ],
+      "rate": "0"
     }
   ],
   "taxRounding": {

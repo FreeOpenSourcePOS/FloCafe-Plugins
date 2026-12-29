@@ -212,6 +212,12 @@ The catalog is rebuilt from every published non-prerelease release, taking each
 release's own entry, both when a draft is signed and whenever a release is
 published, unpublished, released, prereleased, or deleted.
 
+Packs that must go live at a set time are listed in
+[`tax-pack-scheduled-publish.yml`](.github/workflows/tax-pack-scheduled-publish.yml).
+It publishes a listed release only when its draft already exists and its time
+has come, then refreshes the catalog. A person still prepares each draft by
+pushing the tag.
+
 Each new official wrapper contains an advanced and simple thermal invoice
 template with profiles for 32, 36, 40, 42, 44, and 48 printable columns. New
 official artifacts are tagged individually and signed by the release workflow

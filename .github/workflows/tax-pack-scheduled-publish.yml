@@ -1,0 +1,48 @@
+name: Publish Scheduled Tax Packs
+
+# Publishes drafts that a person prepared by pushing a tag. Without a draft, or
+# before the time listed in SCHEDULE, it does nothing. Runs repeat because GitHub
+# can start scheduled runs late or skip them.
+#
+# Remove the schedule block after 2 January 2027: cron has no year.
+on:
+  schedule:
+    - cron: '5,20,40 17 31 12 *' # midnight in Vietnam is 17:00 UTC
+    - cron: '5,20,40 23 31 12 *' # midnight in Albania is 23:00 UTC
+    - cron: '10 0,1,2 1 1 *' # catch-up for both
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report what would happen without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tax-pack-scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: '22'
+
+      - name: Publish drafts that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          SCHEDULE: |
+            tax-pack-official-vn-v1.0.1 2026-12-31T17:00:00Z
+            tax-pack-official-al-v1.0.1 2026-12-31T23:00:00Z
+        run: node scripts/tax-packs/publish-scheduled.cjs

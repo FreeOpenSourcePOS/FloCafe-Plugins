@@ -14,7 +14,7 @@ after(() => fs.rmSync(root, { recursive: true, force: true }));
 const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');
 const signingKeyValue = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
 
-function prepare({ name, pack, existingPacks = [], artifactText, tag, signingKey = signingKeyValue }) {
+function prepare({ name, pack, existingPacks = [], artifactText, tag, signingKey = signingKeyValue, generatedAt = '2026-10-09T00:00:00.000Z' }) {
   const fixture = path.join(root, name);
   const packsDirectory = path.join(fixture, 'packs');
   const outputDirectory = path.join(fixture, 'output');
@@ -37,7 +37,7 @@ function prepare({ name, pack, existingPacks = [], artifactText, tag, signingKey
     outputDirectory,
     existingCatalogPath,
     signingKeyValue: signingKey,
-    generatedAt: '2026-10-09T00:00:00.000Z',
+    generatedAt,
   });
   return { ...result, outputDirectory, sourcePath };
 }
@@ -357,6 +357,20 @@ test('rejects malformed release tags and wrapper version mismatches', () => {
     pack: candidate,
     artifactText: JSON.stringify(mismatchedWrapper),
   }), /does not match/);
+});
+
+test('refuses to prepare a pack before its start date', () => {
+  const candidate = { ...pack('official-vn', 'VN', '1.0.1'), effectiveFrom: '2027-01-01' };
+  assert.throws(
+    () => prepare({ name: 'too-early', pack: candidate, generatedAt: '2026-12-31T09:59:59.000Z' }),
+    /takes effect on 2027-01-01 and cannot be released before then/,
+  );
+  assert.equal(fs.existsSync(path.join(root, 'too-early', 'output')), false);
+  assert.equal(prepare({ name: 'on-time', pack: candidate, generatedAt: '2026-12-31T10:00:00.000Z' }).entry.version, '1.0.1');
+  assert.throws(
+    () => prepare({ name: 'bad-start', pack: { ...candidate, effectiveFrom: 'soon' } }),
+    /invalid effectiveFrom/,
+  );
 });
 
 test('rejects a non-Ed25519 signing key', () => {

@@ -187,6 +187,17 @@ function readPackForTag(tag, packsDirectory, pluginArtifactsDirectory) {
   throw new Error(`No country pack artifact JSON has id ${packId}`);
 }
 
+// FloCafe applies a pack on activation and ignores effectiveFrom, so a pack must
+// not be released before its start date. The date counts once it has begun in the
+// earliest time zone (UTC+14); the release still waits as a draft after this.
+function assertInEffect(pack, generatedAt) {
+  const start = Date.parse(pack.effectiveFrom);
+  if (!Number.isFinite(start)) throw new Error(`${pack.id}@${pack.version} has an invalid effectiveFrom (${pack.effectiveFrom})`);
+  if (Date.parse(generatedAt) + 14 * 60 * 60 * 1000 < start) {
+    throw new Error(`${pack.id}@${pack.version} takes effect on ${pack.effectiveFrom} and cannot be released before then`);
+  }
+}
+
 function loadExistingCatalog(filePath) {
   if (!filePath || !fs.existsSync(filePath)) {
     return { schemaVersion: 1, generatedAt: new Date(0).toISOString(), packs: [] };
@@ -208,6 +219,7 @@ function prepareRelease({
   generatedAt = new Date().toISOString(),
 }) {
   const { pack, artifactJson } = readPackForTag(tag, packsDirectory, pluginArtifactsDirectory);
+  assertInEffect(pack, generatedAt);
   const signingKey = loadSigningKey(signingKeyValue);
   const digest = createHash('sha256').update(artifactJson, 'utf8').digest('hex');
   const signature = sign(null, Buffer.from(artifactJson, 'utf8'), signingKey).toString('base64');

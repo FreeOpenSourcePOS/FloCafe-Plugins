@@ -155,6 +155,21 @@ test('main/tax-packs source files stay in sync with every latest official wrappe
   }
 });
 
+test('a newer pack version keeps every category and rule id, which FloCafe requires for updates', () => {
+  for (const { packId, versions } of listPackVersions()) {
+    for (let index = 1; index < versions.length; index += 1) {
+      const [older, newer] = [versions[index - 1], versions[index]].map((version) => (
+        JSON.parse(fs.readFileSync(path.join(taxPacksDir, packId, `v${version}`, 'plugin.json'), 'utf8')).taxPack
+      ));
+      for (const key of ['categories', 'rules']) {
+        const kept = new Set(newer[key].map((entry) => entry.id));
+        const dropped = older[key].map((entry) => entry.id).filter((id) => !kept.has(id));
+        assert.deepEqual(dropped, [], `${packId} ${newer.version} drops ${key} of ${older.version}`);
+      }
+    }
+  }
+});
+
 test('latest official packs for ISO 4217 zero-decimal currencies use whole-unit rounding', () => {
   for (const { packId, latestVersion } of listPackVersions()) {
     const file = path.join(taxPacksDir, packId, `v${latestVersion}`, 'plugin.json');

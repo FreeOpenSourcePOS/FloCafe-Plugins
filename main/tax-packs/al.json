@@ -3,13 +3,12 @@
   "id": "official-al",
   "publisher": "FreeOpenSourcePOS",
   "sourceType": "official",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "country": "AL",
   "jurisdiction": "*",
   "currency": "ALL",
-  "effectiveFrom": "2026-12-24",
-  "effectiveTo": "2026-12-31",
-  "publishedAt": "2026-12-24",
+  "effectiveFrom": "2027-01-01",
+  "publishedAt": "2027-01-01",
   "minFloVersion": "3.12.22",
   "taxPoint": "finalized_at",
   "inclusivePricingDefault": true,
@@ -21,7 +20,7 @@
   "categories": [
     {
       "id": "standard",
-      "label": "Restaurant supply until 31 December 2026 (TVSH 20%)",
+      "label": "Restaurant supply (TVSH 21%)",
       "ruleIds": [
         "standard"
       ]
@@ -63,7 +62,7 @@
     },
     {
       "id": "standard_2027",
-      "label": "Restaurant supply from 1 January 2027 (TVSH 21%)",
+      "label": "Restaurant supply, same as standard (TVSH 21%)",
       "ruleIds": [
         "tvsh-2027"
       ]
@@ -102,7 +101,7 @@
         "addon",
         "unclassified"
       ],
-      "rate": "20"
+      "rate": "21"
     },
     {
       "id": "tvsh-2027",
